@@ -1,0 +1,476 @@
+
+
+
+# Table
+
+- subdivisions
+    - id
+    - name 
+    - address 
+
+- employees
+    - id
+    - name
+    - subdivision_id
+    - role
+    - avatar
+
+- transportations
+    - id
+    - name
+    - type
+    - phone
+    - description
+
+- statuses
+    - id
+    - name
+
+        - barang diterima (received)
+        - packing
+        - pengiriman (delivery)
+        - sampai (reached)
+        - pembayaran diterima
+
+- customers
+    - id
+    - name
+    - address
+    - phone
+
+
+
+
+- orders
+    - id
+    
+    - customer_id
+    - subdivision_id
+
+    - no_resi
+    - price
+    - weight
+    - postal_fee
+    - cod_fee
+    - total_fee
+    - date
+    - payment_status
+    - description
+
+- cartons
+    - id
+    - date
+    - transportation_id
+    - description
+    - date_delivery
+    - date_reached
+
+- order_cartons
+    - order_id
+    - carton_id
+    - description
+
+- order_statuses
+    - order_id
+    - status_id
+    - date
+    - description
+
+- order_fotos
+    - id
+    - order_id
+    - foto
+    - description
+        - foto barang
+        - foto pembayaran
+        - foto penerimaan
+
+
+
+
+
+
+
+
+
+# customer
+- no HP number only, uniq               [DONE]
+
+# order
+- update status
+    - Barang diterima           [DONE]
+    - Packing                   [DONE]
+    - Pengiriman                [DONE]
+    - Sampai                    [DONE]
+    - Pembayaran diterima       [DONE]  tambahkan type bayar | Foto                 [-]
+    - Barang sudah di ambil     [DONE]  tambahkan input nama pengambil | Foto       [-]
+    - Barang bisa di ambil      [DONE]
+- wahtsapp                              [DONE]
+- tandai order yang sudah di karton     [DONE]
+- jumlah order belum di karton          [DONE]
+- jumlah order belum di ambil           [DONE]
+- jumlah order belum di bayar           [DONE]
+- update                                [DONE]
+
+# Carton
+- ketika order sudah di salah satu karton, jangan munculkan di pilihan      [DONE]
+- print daftar order di karton          [DONE]
+- update                                [DONE]
+
+# Carton Cabang
+- create baru                                                                   [DONE]
+- pindahkan dari karton pusat ke karton Cabang                                  [DONE]      butuh evaluasi
+- jika dalam karton pusat gada order yang di pindah, munculkan di katon Cabang  [DONE]
+
+    - opsi 1. munculkan semua karton (pusat cabang) ketika detail untuk karton pusat hanya munculkan list order yang engga ada di karton cabang
+        jika semua order dalam karton pusat ada di karton cabang, kasih tanda disable (atau mungkin jangan munculkan)
+        
+    - opsi 2. munculkan warning order yang di karton pusat tidak ada di karton cabang (ketika sudah sampai) 
+        dan salah satu order dari karton pusat itu ada di karton cabang (karton di bongkar tapi masih ada order yang tertinggal)
+
+# user
+- authorization                         [DONE]
+
+- datepicker                            [DONE]
+
+- tracking                              [DONE]
+
+- waktu create carton, saat memilih order satu satu, order yang udah terpilih jangan munculkan di list lagi     [-]
+- carton cabang ketika mau mengisi order, 
+    tambah parameter untuk menampilkan order yang belum ada di carton cabang dan hanya order yang ada di carton pusat [DONE] ada perubahan
+
+
+
+
+
+
+
+
+2021 05 23
+
+- Status packing opsional
+- Customer 
+    - email
+- Order                                                             [DONE]
+    - Dari & Ke
+- Cabang bisa input range harga                                     [DONE]
+    - Udara 92 - 95
+    - Laut 10 - 15
+- Order
+    - Berat Volume / Dimensions L * P * T / 6000 (cm)               
+        - 6000 udara
+        - 4000 laut
+    - Berat input manual                                            [DONE]
+    - Berat kg 3 digit di belakang koma                             [DONE]
+
+	- harga COD (dari product ke pusat Jakarta) biasanya di talangin dulu
+	- Biaya packing                                                 [DONE]
+	- Biaya penjemputan                                             [DONE]
+	- Biaya lain                                                    [DONE]
+    - Unit  
+    
+    - Tambah status manual                                                        
+    - tandai order yabg sudah sampai
+
+- Karton diubah menjadi pengemasan / packing
+	- saat buat karton cabana, ambil semua order yang udah di karton, udah sampai, dan belum di ambil   [DONE]
+
+- Di tracking resi tambah estimasi
+- Status order dalam perjalanan hilangkan detetime              [DONE]
+- Status karton tidak dimunculkan di tracking pelanggan         [DONE]
+- Status baran siap di ambil (kasih keterangan jam)
+- Foto upload ke server                                         [DONE]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------------------------
+2021 05 30
+------------------------------------
+
+- Order
+
+    - item                                                              [DONE]
+    - Volume                                                            [DONE]
+    - unit -> input harga manual | hidden berat                         [DONE]
+        - harga kirim
+        - harga pickup
+
+    - Cabang bisa input range harga                                     
+        - Udara 92 - 95                                                 [DONE]
+        - Laut 10 - 15                                                  [DONE]
+
+    - Tambah status manual                                              [DONE]                        
+    - tandai order yabg sudah sampai
+    - Hanya munculkna                                                   [DONE]
+        - Biaya kirim
+        - Total
+
+    - check ketika edit harga kalkulasi dari database atau hasil kalkulasi, harus dari database [DONE]
+
+    - filter                                                                                    [-]
+        - order sudah di kirim invoice / belum / all
+        - order sudah di ambil / belum / all                                                    [DONE]
+        - order sudah sampai / belum / all
+        - order sudah bayar / belum / all
+        - order sudah masuk karton / belum / all
+
+    - forman phone harus +62 (buat otomatis di inputan, kalau user input lagi replace)          [DONE]
+    - tambah user kosongkan field ketika buka modal                                             [-]
+
+- carton saat pilih order
+    - by type | laut | udara                                                                    [DONE]
+    - search name | hape | show all search each column                                          [DONE]
+    - print daftar order di karton                                                              [DONE]
+    - waktu create carton, saat memilih order satu satu, order yang udah terpilih jangan munculkan di list lagi     [DONE]
+    - untuk karton pusat pas di buka detail kasih keterangan untuk order yang sudah di pindah ke karton tujuan      [-]
+    - new page                                                                                  [-]
+        - jika order sudah di pindah    (marker merah)                                          [DONE]
+        - jika order sudah di ambil     (marker hijau)                                          [DONE]
+        - order sudah sampai            (marker kuning)
+        - order sudah siap di ambil     (marker orange) munculkan tombol send WA
+    - ketika type kartpn tujuan hidden date estimation, delivery, reached                       [DONE]
+    - show all carton from all date but still not complete (belum semua order di ambil)         [DONE]
+    - add name                                                                                  [DONE]
+
+# Tracking
+
+    Dikirim  ke pelanggan
+    - no resi
+
+    # Invoice di tracking                                                                       [DONE]
+    - nama
+    - tagihan, semua harga yang diisi muncul di invoice
+    - berat
+    - dimensi
+
+    - Di tracking resi tambah estimasi                                                          [DONE]
+
+- update status                                                                                 [DONE]
+    - Siap di ambil (datetime)                                                                  [DONE]                                                                  
+    - Pembayaran -> Sudah di bayarkan | ket: transfer / case | foto                             [DONE]
+    - Barang sudah di ambil | tambahkan input nama pengambil | Foto                             [DONE]
+    - update and delete                                                                         [DONE]
+
+# summary                                                                                       
+    - karton belum di kirim                                                                     [DONE]
+    - karton belum sampai                                                                       [DONE]
+    - karton belum done (semua jastip belum di ambil)                                           [DONE]
+
+    - order sudah sampai belum di ambil                                                         [-]
+
+#
+    - chnage password                                                                           [DONE]
+
+
+
+2021 06 05
+--------------
+
+jangan munculkan:                                                                   [DONE]
+Resi	1622870244104
+Berat	1
+Volume	null
+Harga Pengiriman	138000
+
+dimasukan ke karton, ID: 4 (Karton 1) Estimasi: 2021-06-06	Admin Jakarta           [DONE]
+
+
+admin pengirim hilangkan pilihan                                                    [DONE]
+- barang siap di ambil
+- barang sudah di ambil
+
+#customer                                                                           [DONE]
+    menu customer bisa kirim tagihan untuk semua order yang belum di bayar
+    - tomnol kirim tagihan (send whatsapp) hanya untuk order yang belum bayar
+        - tambah kolom send_invoice boolean untuk cek apakah sudah pernah dikirim tagihan atau belum
+            - jika belum buka tab baru untuk membuka aplikasi WA, dan munculkan popup di main tab:
+                - apakah anda sudah mengirim wa (radio button: ya / tidak), harus di pilih salah satu baru bisa di close
+            - jika udah ketika kirim send wa lagi munculkan popup (Sudah mengirim tagihan) apakah mau mengirim lagi?
+
+    - filter customer yang mmeiliki order belum di bayar dan belum di ambil untuk di kirim tagihan untuk semua ordernya
+
+add loading                                                             [DONE]
+    - waktu save, tomol save matikan ketika loading
+    - tambah pembayaran
+
+customer tambah kolom cabang, nanti ketika input order pilih tujuannya dulu baru pilih customer
+
+resize photo & rapihkan tampilan
+
+export carton per date, untuk admin tujuan                              [DONE]
+
+
+
+
+
+
+
+
+
+login habibitravel.co.id
+
+username : admin@habibitravel.co.id
+password : adminhabibi
+
+login Cpanel habibitravel.co.id:2083
+
+username : habn6576
+password : EY0LwyGWaTdOS1n42609
+
+login rumahweb https://clientzone.rumahweb.com/clientarea.php
+
+username : andre.mrk@gmail.com
+password : h@bibitravel84
+
+
+
+lrwxrwxrwx  1 jasa6779 jasa6779   34 Jun  6 11:29 access-logs -> /etc/apache2/logs/domlogs/jasa6779
+-rw-r--r--  1 jasa6779 jasa6779  437 Jun 10 17:49 error_log
+drwxr-x---  3 jasa6779 mail     4096 Jun  6 11:31 etc
+drwx------  2 jasa6779 jasa6779 4096 Jun 10 11:50 logs
+drwxr-x--x 10 jasa6779 jasa6779 4096 Jun  6 11:27 mail
+drwxr-x---  3 jasa6779 jasa6779 4096 Jun  6 11:27 public_ftp
+drwxr-x---  4 jasa6779 nobody   4096 Jun 10 17:53 public_html
+drwxr-xr-x  5 jasa6779 jasa6779 4096 Jun  6 11:29 ssl
+drwxr-xr-x  6 jasa6779 jasa6779 4096 Jun  6 11:29 tmp
+lrwxrwxrwx  1 jasa6779 jasa6779   11 Jun  6 11:27 www -> public_html
+
+
+
+
+
+# Order
+    - datepicker add button icon calender       
+    - mobile save button not show               [DONE]
+    - kalau bemum inpot customer save hang      [DONE]
+    - foto masih ada                            [DONE]
+    - no urut   
+    - operator kirim tagihan hidden 
+    - barang masuk | description: di terima di {jakarta}
+
+# Karton
+    - tanggal dikirim   |create di hidden | yang bisa update admin
+    - tanggal sampai    |create di hidden | yang bisa update admin tujuan    
+    - multiple select jastip 
+        - perbaiki tampilan pilih jastip                                                    [DONE]
+        - kolom cabang, resi tidak dimunculkan, cek jastip hanya munculkan sesuai tujuan    [DONE]
+
+    - masuk karton tujuan, ada button tambah status barang siap di ambil                    [DONE]
+
+
+- poto di pelanggan poto ke 2, perbesar poto    [DONE]
+
+- menu penagihan                                [DONE]
+    - jangan munculkan yang sudah di tagihan    [DONE]
+- menu update status
+
+- save status double (add loading)              [X]
+
+- logout                                        [DONE]
+
+- multiple foto                                 [-]
+
+
+
+- update order duplicate fees, kadang error                     [DONE]
+- bill WA tambah description & type transfortasi laut/udara     [DONE]
+
+
+
+
+# Karton
+- tinggi card di tentukan / hidden list order di card               [DONE]
+- ubah tanggal kirim / sampai jadi date format lagi                 [DONE]
+- ketika buat karton cabang ada filter karton pusat 
+    (sudah sampai & belum siap di ambil dan semua order di dalamnya belum done)                 [-]
+- tambahkan harga COD di list order                                 [-]
+
+- fungsi copy caton pusat ke carton cabang                          [-]
+- pemilihan order multiple select                                   [DONE] saat search atau pindah page select jadi hilang
+- waktu pembuatan karton cabang,                                    [-]
+    berikan keetrangan asal karton dan tanggal 
+    (supaya ketahuan order ini dari karton mana sebelum di pindah ke karton cabang)             [-]
+- tampilan group per tanggal                                        [-]
+- urutan jastip sesuai yang dipilih
+
+- daftar jastip muncylkan jumlah
+- pisahkan karton pengirim dan tujuan | tab
+
+
+# status
+- halaman baru                                                      [DONE]
+    - tanpa cabang
+    - tanpa kirim tagihan
+    - tanpa action lain hanya view
+- pilih status bisa multiple (checkbox)                             [DONE]
+- ketika status sudah di smartkan ke order, otomatis checklist dan tidak bisa di pilih lagi     [-]
+
+# Order tab Invoice | Status                                            [DONE]
+- Summar diatas mengikuti order tanggal                                 [DONE]
+- kirim tagihan di urutkan                                              [-]
+- list kirim tagihan yang udah dihilangkan | cek jika bisa di buat tab  [-]
+- input jastip slow maybea because upload image                         [TEST]
+
+
+- report biya aper tanggal
+
+- resi tambahkan HBB
+- info beberapa data tidak ada di jastip                        
+- wa munculkan COD                                                      [DONE]
+- jastip munculkan karton jika sudah di masukan                         [DONE]
+- input order check all important value, makesure has value and validate    [DONE]
+- image size 300kb                                                      [DONE]
+
+
+- laporan keuangan
+    - diagram dashboard per bulan
+        - data masuk
+        - data dibayar
+    - menu
+        - filter per tanggal
+            - data masuk
+                - jumlah
+                - total harga
+- print invoice                         [DONE]
+
+
+
+
+- dashboard sekarang hanya admin        [DONE]
+- operator anya jumlah yang dia input   [DONE]
+- paket yang di ambil hari ini          [-]
+
+alter table orders add column user_id bigint(20) unsigned null after subdivision_id;
+
+export excel
+- yang di input                         [-]
+- yang di ambil                         [-]
+
+
+
+
+
+
+- add image carton                          [DONE]
+    - handling error carton                 [DONE]
+- list order by customer                    
+    - tagihan add belum bayar / semua       [DONE]
+- log orders
+
