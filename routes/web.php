@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\QueryController;
+use App\Models\Rating;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,24 +28,26 @@ Route::get('/icons/socicons', 'PagesController@socicons');
 Route::get('/icons/svg', 'PagesController@svg');
 Route::post('storeProofPayment', [App\Http\Controllers\ProofPaymentController::class, 'storeProofPayment']);
 // Quick search dummy route to display html elements in search dropdown (header search)
-Route::get('/quick-search', 'PagesController@quickSearch')->name('quick-search');
-Route::get('order/grafik-udara-api', [App\Http\Controllers\OrderController::class, 'grafikUdaraApi']);
-Route::get('order/grafik-laut-api', [App\Http\Controllers\OrderController::class, 'grafikLautApi']);
-Route::get('customer/all', [App\Http\Controllers\CustomerController::class, 'allCustomers']);
+
 
 Route::get('order/get-status-by-resi/{no_resi}', [App\Http\Controllers\OrderController::class, 'getStatusByResi']);
 Route::get('order/get-status-by-resi2/{no_resi}', [App\Http\Controllers\OrderController::class, 'getStatusByResi2']);
 Route::get('order/get-by-resi-api/{id}', [App\Http\Controllers\OrderController::class, 'getByResiApi']);
 
-Route::get('order/cleanup-image-file', [App\Http\Controllers\OrderController::class, 'cleanupImageFile']);
-Route::get('order/cleanup-order', [App\Http\Controllers\OrderController::class, 'cleanupOrder']);
+
+
+//icon
+Route::get('/status-icons/{no_resi}', [App\Http\Controllers\ResiController::class, 'getStatusIconsByResi']);
+// rating
+Route::post('/rating/store', [App\Http\Controllers\RatingConroller::class, 'store'])->name('rating.store');
 
 Route::resource('resi', 'ResiController');
 //tutorial
 Route::get('tutor', [App\Http\Controllers\ResiController::class, 'tutor']);
 Route::get('paket/{resi}', [App\Http\Controllers\ResiController::class, 'paket']);
+Route::get('paket-lama/{resi}', [App\Http\Controllers\ResiController::class, 'paketLama']);
 Route::get('customer-order/{id_customer}', [App\Http\Controllers\ResiController::class, 'getCustomerOrder']);
-Route::get('carton/print/{id}/', [App\Http\Controllers\CartonController::class, 'print']);
+
 
 Route::get('/logout', 'Auth\LoginController@getLogout');
 Auth::routes(['register'=>false,'verify'=>false]);
@@ -54,11 +57,24 @@ Route::get('order/export-by-date/{date}/{type}/{transportation_type}/{subdivisio
 //simpan order 
 // Route::post('order/store-api', [App\Http\Controllers\OrderController::class, 'storeApi'])->name('order.store-api');
 
+Route::get('/', function () {
+    $ratings = Rating::latest()->get();
+    return view('welcome', compact('ratings'));
+});
 
 Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.role:1,2,3,5']], function () {
+    Route::get('/tagihan-sender', fn() => view('pages.waha.index'))->name('tagihan.sender');
+   // Route::get('/', 'PagesController@index');
+   Route::get('/quick-search', 'PagesController@quickSearch')->name('quick-search');
+    Route::get('order/grafik-udara-api', [App\Http\Controllers\OrderController::class, 'grafikUdaraApi']);
+    Route::get('order/grafik-laut-api', [App\Http\Controllers\OrderController::class, 'grafikLautApi']);
+    Route::get('customer/all', [App\Http\Controllers\CustomerController::class, 'allCustomers']);
+    Route::get('carton/print/{id}/', [App\Http\Controllers\CartonController::class, 'print']);
+    Route::get('order/cleanup-image-file', [App\Http\Controllers\OrderController::class, 'cleanupImageFile']);
+Route::get('order/cleanup-order', [App\Http\Controllers\OrderController::class, 'cleanupOrder']);
 
-    Route::get('/', 'PagesController@index');
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/home', [App\Http\Controllers\PagesController::class, 'index'])->name('home');
+    Route::get('/dashboard/opname-selisih', [App\Http\Controllers\PagesController::class, 'getOpnameSelisih']);
 
      Route::get('/deleted', 'PagesController@deleted');
     
@@ -66,8 +82,12 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('user/change-password', [App\Http\Controllers\UserController::class, 'password']);
      Route::get('user/get-chart-day/{id}', [App\Http\Controllers\UserController::class, 'getChartDay']);
     Route::resource('user', 'UserController');
-
-    
+     /**
+     * Query
+     */
+    Route::get('/cust-query', [QueryController::class, 'index'])->name('cust-query');
+    Route::post('/cust-query/fetch', [QueryController::class, 'fetchData'])->name('cust-query.fetch');
+    Route::post('/cust-query/export', [QueryController::class, 'exportCsv'])->name('cust-query.export');
     /**
      * Transaction
      */
@@ -96,6 +116,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('carton/{id}/print', [App\Http\Controllers\CartonController::class, 'print']);
 
     Route::get('order/datatable/{date_start}/{date_end}/{status_ambil}/{transfortasi_type}/{status_carton}', [App\Http\Controllers\OrderController::class, 'datatable']);
+    Route::get('order/customer-datatable', [App\Http\Controllers\OrderController::class, 'customerDatatable']);
     Route::get('order/get-not-mapping-carton/{transportation_id}/{orders}/{type}/{subdivision_id}', [App\Http\Controllers\OrderController::class, 'getNotMappingCarton']);
     Route::get('order/get-by-id-api/{id}', [App\Http\Controllers\OrderController::class, 'getByIdApi']);
     Route::get('order/get-by-id-api2/{id}', [App\Http\Controllers\OrderController::class, 'getByIdApi2']);
@@ -106,6 +127,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('order/status', [App\Http\Controllers\OrderController::class, 'status']);
     Route::get('order/{id}/print', [App\Http\Controllers\OrderController::class, 'print']);
     Route::get('order/print/{id}', [App\Http\Controllers\OrderController::class, 'print_raw']);
+    Route::get('order/customer', [App\Http\Controllers\OrderController::class, 'customer']);
 
     /** POST */
     Route::post('subdivision/store-price', [App\Http\Controllers\SubdivisionController::class, 'storePrice'])->name('subdivision.store-price');
@@ -167,7 +189,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     // Route::get('dashboard/get-chart-year', [App\Http\Controllers\PagesController::class, 'getChartYear']);
     Route::get('dashboard/get-chart-day', [App\Http\Controllers\PagesController::class, 'getChartDay']);
     Route::get('dashboard/get-chart-day-operator', [App\Http\Controllers\PagesController::class, 'getChartDayOperator']);
-    Route::get('dashboard/get-chart-all-operator', [App\Http\Controllers\PagesController::class, 'getChartAllOperator']);
+    Route::get('dashboard/get-saldo', [App\Http\Controllers\PagesController::class, 'getSaldo']);
    
     /**
      * Status Barang dan Uang diterima
@@ -176,6 +198,11 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
       // routes/web.php
 
         Route::get('/hapus-drive/{tanggal_awal}/{tanggal_akhir}', 'StatusController@HapusDrive')->name('hapus.drive');
+        
+        //opname
+    Route::get('opname', [App\Http\Controllers\OrderOpnameController::class, 'index']);
+    Route::post('opname/store', [App\Http\Controllers\OrderOpnameController::class, 'store']);
+    Route::get('opname/data', [App\Http\Controllers\OrderOpnameController::class, 'data']);
 
     Route::get('sistem',[App\Http\Controllers\StatusController::class, 'sistem']);
     Route::get('total_drive',[App\Http\Controllers\StatusController::class, 'total_drive']);

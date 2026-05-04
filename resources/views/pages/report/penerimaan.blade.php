@@ -347,11 +347,36 @@
              $lap_table = ' (Staff)';
         }
     @endphp
+     <form method="GET" action="{{ url()->current() }}" class="mb-5">
+                <div class="card card-custom gutter-b">
+                    <div class="card-body py-4">
+                        <div class="d-flex align-items-center flex-wrap">
+                            <label class="mr-3 mb-0 font-weight-bold text-muted">Tanggal Penyerahan :</label>
+                            <input 
+                                type="date" 
+                                name="tanggal" 
+                                class="form-control form-control-sm mr-3" 
+                                style="width:180px"
+                                value="{{ request('tanggal', date('Y-m-d')) }}"
+                            >
+                            <button type="submit" class="btn btn-primary btn-sm mr-2">
+                                <i class="la la-filter"></i> Filter
+                            </button>
+                            <a href="{{ url()->current() }}" class="btn btn-secondary btn-sm">
+                                <i class="la la-refresh"></i> Hari Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
     <div class="card card-custom">
         <div class="card-header flex-wrap border-0 pt-6 pb-0">
             <div class="card-title">
                 <h3 class="card-label justify-content-start">Laporan Harian {{ $laporan_type }} Paket HabibiTravel
-                    <span class="text-primary">{{ date('d F Y') }}</span>
+                    <span class="text-primary">
+                        {{ \Carbon\Carbon::parse(request('tanggal', date('Y-m-d')))->translatedFormat('d F Y') }}
+                    </span>
                     <div class="text-muted pt-2 font-size-sm">Laporan harian dari tiap penyerahan paket kepada costumer
                     </div>
                      @if (\Auth::user()->role == 2)
@@ -366,8 +391,9 @@
                 </h3>
             </div>
         </div>
-
+        
         <div class="card-body">
+           
 
             <div class="table-responsive">
 

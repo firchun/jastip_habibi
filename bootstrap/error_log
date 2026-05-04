@@ -1,0 +1,32 @@
+[06-Sep-2025 10:43:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Application' not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[06-Sep-2025 10:43:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Application' not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[15-Mar-2026 12:11:52 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[16-Mar-2026 08:07:50 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[18-Mar-2026 10:47:45 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14
+[22-Mar-2026 00:15:48 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Application" not found in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/bootstrap/app.php on line 14

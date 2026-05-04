@@ -127,10 +127,13 @@ class ReportController extends Controller
     public function jastipreport(){
         return view('pages.report.jastip');
     }
-   public function penerimaanreport()
+   public function penerimaanreport(Request $request)
     {
         // $date = '2023-02-20';
-        $date = date('Y-m-d');
+        // $date = date('Y-m-d');
+        
+         $date = $request->input('tanggal', date('Y-m-d'));
+         
         if (\Auth::user()->role == 2) {
             $order_status = Orderstatus::with(['user'])
                 ->where('date', $date)

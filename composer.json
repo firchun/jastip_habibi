@@ -16,11 +16,13 @@
         "intervention/image": "^2.5",
         "laravel/framework": "^8.12",
         "laravel/passport": "^10.1",
+        "laravel/sanctum": "^2.15",
         "laravel/tinker": "^2.5",
         "laravel/ui": "^3.2",
         "laravelcollective/html": "^6.2",
         "maatwebsite/excel": "^3.1",
         "nao-pon/flysystem-google-drive": "~1.1",
+        "predis/predis": "*",
         "simplesoftwareio/simple-qrcode": "^4.2",
         "uxweb/sweet-alert": "^2.0",
         "yajra/laravel-datatables-oracle": "~9.0"

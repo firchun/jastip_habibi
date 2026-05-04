@@ -75,7 +75,7 @@
 
                         @endphp
 
-                        @foreach ($proof_payment as $item)
+                        @foreach ($proof_payment->where('foto_url','!=',null) as $item)
                             <tr>
 
                                 <td>

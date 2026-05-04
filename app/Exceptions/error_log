@@ -1,0 +1,16 @@
+[06-Sep-2025 12:38:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Exceptions\Handler' not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php on line 7
+[06-Sep-2025 12:38:54 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Foundation\Exceptions\Handler' not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php on line 7
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Exceptions\Handler" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Exceptions\Handler" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Exceptions/Handler.php on line 7

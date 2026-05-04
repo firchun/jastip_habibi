@@ -64,7 +64,7 @@
                             <td>{{$item->id}}</td>
                             <td>{{$item->date}}</td>
                             <td>{{$item->created_at->format('d F Y')}}</td>
-                            <td>{{$item->customer->name}}</td>
+                            <td>{{$item->customer->name ?? 'customer di hapus : '. $item->customer_id}}</td>
                             <td>{{$item->no_resi}}</td>
                             <td>{{$item->total_fee}}</td>
                             <td>{{$item->transporation_type == 1? 'Udara' : 'Laut'}}</td>

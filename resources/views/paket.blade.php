@@ -52,7 +52,7 @@
                 <!--begin::Aside Top-->
                 <div class="d-flex flex-column-auto flex-column pt-lg-40 pt-15">
 
-                    <a href="#" class="text-center mb-10" style="margin:0 20px;">
+                    <a href="{{url('/')}}" class="text-center mb-10" style="margin:0 20px;">
                         <img src="{{ asset('img/habibiotravel.jpeg') }}" class="max-h-70px" alt="" />
                     </a>
 

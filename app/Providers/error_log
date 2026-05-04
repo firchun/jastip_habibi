@@ -1,0 +1,120 @@
+[06-Sep-2025 10:20:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\ServiceProvider' not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[06-Sep-2025 10:20:43 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Support\ServiceProvider' not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\AuthServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\EventServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php on line 10
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\RouteServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\AuthServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\EventServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php on line 10
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\RouteServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\AuthServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\EventServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php on line 10
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\RouteServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AppServiceProvider.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\AuthServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/AuthServiceProvider.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/BroadcastServiceProvider.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\EventServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/EventServiceProvider.php on line 10
+[01-Feb-2026 07:54:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/GoogleDriveServiceProvider.php on line 7
+[01-Feb-2026 07:54:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\ServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/MetronicServiceProvider.php on line 8
+[01-Feb-2026 07:54:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Support\Providers\RouteServiceProvider" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Providers/RouteServiceProvider.php on line 8

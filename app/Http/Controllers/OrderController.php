@@ -65,6 +65,12 @@ class OrderController extends Controller
         return view('pages/order/index');
     }
 
+    public function customer()
+    {
+        
+        //
+        return view('pages/order/customer');
+    }
     /**
      * Show the form for creating a new resource.
      *
@@ -197,13 +203,13 @@ class OrderController extends Controller
             $deleted = new OrderDeleted();
             $deleted->user_id = \Auth::id();
             $deleted->no_resi = $model->no_resi;
-            $deleted->total_fee = $model->total_fee;
+            $deleted->total_fee = $model->total_fee ?? 0;
             $deleted->date = $model->date;
             $deleted->transportation_type = $model->transportation_type;
             $deleted->customer_id = $model->customer_id;
             $deleted->order_id = $model->id;
-            $deleted->foto_url = $foto->foto_url;
-            $deleted->foto2_url = $foto->foto2_url;
+            $deleted->foto_url = $foto->foto_url ?? '-';
+            $deleted->foto2_url = $foto->foto2_url ?? '-';
             //simpan ke dalam tabel order deleted sebelum hapus order
             if($deleted->save()){
                 $model->delete();
@@ -280,197 +286,447 @@ class OrderController extends Controller
 
         return Datatables::of($orders)->make(true);
     }
+    public function customerDatatable()
+    {
+        $fiveMonthsAgo = Carbon::now()->subMonths(5)->startOfMonth();
+    
+        $orders = Order::with(['customer', 'orderCartons', 'statuses'])
+            ->whereIn('id', function ($query) {
+                $query->select('order_id')->from('carton_order');
+            })
+            ->whereNotIn('id', function ($query) {
+                $query->select('order_id')
+                    ->from('order_status')
+                    ->whereIn('status_id', [7]);
+            })
+            ->whereDate('date', '>=', $fiveMonthsAgo); // Filter 5 bulan terakhir
+    
+        return DataTables::eloquent($orders)->make(true);
+    }
+    // public function storeApi(Request $request)
+    // {
+    //     //
+    //     $message = '';
+    //     $success = false;
+    //     $data = $request->all();
 
+    //     if (!$request->has('input_foto1') || $request->input('input_foto1') == '') {
+    //         return response()->json(['success' => false, 'message' => 'Foto 1 tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+    //     }
+
+    //     if (!$request->has('input_foto2') || $request->input('input_foto2') == '') {
+    //         return response()->json(['success' => false, 'message' => 'Foto 2 tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+    //     }
+
+
+
+    //     // check optional photo
+    //     if ($request->has('input_foto')) {
+
+    //         $empty_photo = false;
+    //         $empty_photo_message = '';
+
+    //         foreach ($request->input('input_foto') as $key => $foto) {
+
+    //             if ($foto == '') {
+    //                 $empty_photo = true;
+
+    //                 if ($empty_photo_message == '') {
+    //                     $empty_photo_message .= '' . ($key + 3) . '';
+    //                 } else {
+    //                     $empty_photo_message .= ', ' . ($key + 3) . '';
+    //                 }
+    //             }
+    //         }
+
+    //         if ($empty_photo) {
+    //             return response()->json(['success' => false, 'message' => 'Foto ' . $empty_photo_message . ' tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+    //         }
+    //     }
+
+
+
+    //     if ($request->has('customer_id') && $request->input('customer_id') != null) {
+
+    //         if (
+    //             $request->has('subdivision_id') &&
+    //             $request->input('subdivision_id') != null &&
+    //             $request->has('subdivision_id_from') &&
+    //             $request->input('subdivision_id_from') != null
+    //         ) {
+
+    //             if ($request->has('date') && $request->input('date') != null) {
+
+    //                 if ($request->has('transportation_type') && $request->input('transportation_type') != null) {
+
+    //                     $milliseconds = round(microtime(true) * 1000);
+
+    //                     $data['no_resi'] = 'HBB' . $milliseconds;
+    //                     $data['user_id'] = \Auth::user()->id;
+    //                     unset($data['id']); 
+
+    //                     $order = Order::create($data);
+
+
+    //                     /**
+    //                      * Fee
+    //                      */
+    //                     if ($order) {
+
+    //                         if ($request->has('fee_type')) {
+
+    //                             $fee_order = [];
+
+    //                             foreach ($request->input('fee_type') as $key => $fee) {
+
+    //                                 array_push($fee_order, [
+    //                                     'order_id'  => $order->id,
+    //                                     'fee_id'    => $fee,
+    //                                     'fee'       => $request->input('fee')[$key]
+    //                                 ]);
+    //                             }
+
+    //                             DB::table('fee_order')->insert($fee_order);
+    //                         }
+    //                     }
+
+    //                     /**u
+    //                      * Foto
+    //                      */
+
+    //                     if ($order) {
+
+    //                         if ($request->has('input_foto')) {
+
+    //                             $order_foto = [];
+
+    //                             foreach ($request->input('input_foto') as $key => $foto) {
+
+    //                                 $foto_name = $this->uploadImage2($foto, $milliseconds, ($key + 3), 'order_fotos');
+
+    //                                 array_push($order_foto, [
+    //                                     'order_id'  => $order->id,
+    //                                     'foto'      => $foto_name,
+    //                                 ]);
+    //                             }
+
+    //                             DB::table('order_fotos')->insert($order_foto);
+    //                         }
+    //                     }
+
+
+    //                     /**
+    //                      * Add status
+    //                      */
+    //                     $foto_name = '';
+    //                     $foto_name2 = '';
+
+    //                     if ($request->has('input_foto1') && $request->input('input_foto1') != '') {
+
+    //                         $foto_name = $this->uploadImage2($request->input('input_foto1'), $milliseconds, 1, 'order_status');
+    //                     }
+
+    //                     if ($request->has('input_foto2') && $request->input('input_foto2') != '') {
+
+    //                         $foto_name2 = $this->uploadImage2($request->input('input_foto2'), $milliseconds, 2, 'order_status');
+    //                     }
+
+    //                     $status = array(
+    //                         array(
+    //                             'user_id' => \Auth::user()->id,
+    //                             'status_id' => 1,
+    //                             'date' => ($request->input('date') < date('Y-m-d')) ? date('Y-m-d') : $request->input('date'),
+    //                             'description' => 'created by system',
+    //                             'foto' => $foto_name,
+    //                             'foto2' => $foto_name2
+    //                         )
+    //                     );
+    //                     $order->statuses()->attach($status);
+
+    //                     /**
+    //                      * Whatsapp
+    //                      */
+    //                     $phone = '';
+    //                     $customer_id = $request->input('customer_id');
+    //                     $customer = Customer::find($customer_id);
+    //                     if ($customer)
+    //                         $phone = $customer->phone;
+
+    //                     $text = 'No Resi: ' . $milliseconds;
+    //                     $data = array(
+    //                         'phone' => $phone,
+    //                         'customer'  => $order->customer,
+    //                         'order'  => $order,
+    //                         'text'  => $text
+    //                     );
+
+
+    //                     /**  */
+    //                     if ($order) {
+    //                         // $message = 'No resi '. $order->no_resi;
+    //                         $message = 'No resi <a href="' . url('/order/' . $order->id . '/print') . '" target="__blank">' . $order->no_resi . '</a>';
+    //                         $success = true;
+    //                     } else {
+
+    //                         $message = 'Gagal simpan!';
+    //                         $success = false;
+    //                     }
+    //                 } else {
+
+    //                     $message = 'Pilih transportasi type (Udara / Laut)!';
+    //                     $success = false;
+    //                 }
+    //             } else {
+
+    //                 $message = 'Tanggal masih kosong!';
+    //                 $success = false;
+    //             }
+    //         } else {
+
+    //             $message = 'Tujuan masih kosong!';
+    //             $success = false;
+    //         }
+    //     } else {
+
+    //         $message = 'Pelanggan tidak terdeteksi! Coba pilih pelanggan lagi';
+    //         $success = false;
+    //     }
+
+
+    //     return response()->json(['success' => $success, 'message' => $message, 'data' => $data]);
+    // }
     public function storeApi(Request $request)
     {
-        //
-        $message = '';
-        $success = false;
-        $data = $request->all();
-
-        if (!$request->has('input_foto1') || $request->input('input_foto1') == '') {
-            return response()->json(['success' => false, 'message' => 'Foto 1 tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+        // =====================
+        // VALIDASI FOTO WAJIB
+        // =====================
+        if (!$request->filled('input_foto1')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Foto 1 tidak dapat diproses!, silahkan foto lagi',
+                'data'    => null
+            ]);
         }
-
-        if (!$request->has('input_foto2') || $request->input('input_foto2') == '') {
-            return response()->json(['success' => false, 'message' => 'Foto 2 tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+    
+        if (!$request->filled('input_foto2')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Foto 2 tidak dapat diproses!, silahkan foto lagi',
+                'data'    => null
+            ]);
         }
-
-
-
-        // check optional photo
+    
+        // =====================
+        // VALIDASI FOTO OPSIONAL
+        // =====================
         if ($request->has('input_foto')) {
-
-            $empty_photo = false;
-            $empty_photo_message = '';
-
+            $empty_photo_indexes = [];
+    
             foreach ($request->input('input_foto') as $key => $foto) {
-
                 if ($foto == '') {
-                    $empty_photo = true;
-
-                    if ($empty_photo_message == '') {
-                        $empty_photo_message .= '' . ($key + 3) . '';
-                    } else {
-                        $empty_photo_message .= ', ' . ($key + 3) . '';
-                    }
+                    $empty_photo_indexes[] = ($key + 3);
                 }
             }
-
-            if ($empty_photo) {
-                return response()->json(['success' => false, 'message' => 'Foto ' . $empty_photo_message . ' tidak dapat diproses!, silahkan foto lagi', 'data' => null]);
+    
+            if (!empty($empty_photo_indexes)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Foto ' . implode(', ', $empty_photo_indexes) . ' tidak dapat diproses!, silahkan foto lagi',
+                    'data'    => null
+                ]);
             }
         }
-
-
-
-        if ($request->has('customer_id') && $request->input('customer_id') != null) {
-
-            if (
-                $request->has('subdivision_id') &&
-                $request->input('subdivision_id') != null &&
-                $request->has('subdivision_id_from') &&
-                $request->input('subdivision_id_from') != null
-            ) {
-
-                if ($request->has('date') && $request->input('date') != null) {
-
-                    if ($request->has('transportation_type') && $request->input('transportation_type') != null) {
-
-                        $milliseconds = round(microtime(true) * 1000);
-
-                        $data['no_resi'] = 'HBB' . $milliseconds;
-                        $data['user_id'] = \Auth::user()->id;
-
-                        $order = Order::create($data);
-
-
-                        /**
-                         * Fee
-                         */
-                        if ($order) {
-
-                            if ($request->has('fee_type')) {
-
-                                $fee_order = [];
-
-                                foreach ($request->input('fee_type') as $key => $fee) {
-
-                                    array_push($fee_order, [
-                                        'order_id'  => $order->id,
-                                        'fee_id'    => $fee,
-                                        'fee'       => $request->input('fee')[$key]
-                                    ]);
-                                }
-
-                                DB::table('fee_order')->insert($fee_order);
-                            }
-                        }
-
-                        /**u
-                         * Foto
-                         */
-
-                        if ($order) {
-
-                            if ($request->has('input_foto')) {
-
-                                $order_foto = [];
-
-                                foreach ($request->input('input_foto') as $key => $foto) {
-
-                                    $foto_name = $this->uploadImage2($foto, $milliseconds, ($key + 3), 'order_fotos');
-
-                                    array_push($order_foto, [
-                                        'order_id'  => $order->id,
-                                        'foto'      => $foto_name,
-                                    ]);
-                                }
-
-                                DB::table('order_fotos')->insert($order_foto);
-                            }
-                        }
-
-
-                        /**
-                         * Add status
-                         */
-                        $foto_name = '';
-                        $foto_name2 = '';
-
-                        if ($request->has('input_foto1') && $request->input('input_foto1') != '') {
-
-                            $foto_name = $this->uploadImage2($request->input('input_foto1'), $milliseconds, 1, 'order_status');
-                        }
-
-                        if ($request->has('input_foto2') && $request->input('input_foto2') != '') {
-
-                            $foto_name2 = $this->uploadImage2($request->input('input_foto2'), $milliseconds, 2, 'order_status');
-                        }
-
-                        $status = array(
-                            array(
-                                'user_id' => \Auth::user()->id,
-                                'status_id' => 1,
-                                'date' => $request->input('date'),
-                                'description' => 'created by system',
-                                'foto' => $foto_name,
-                                'foto2' => $foto_name2
-                            )
-                        );
-                        $order->statuses()->attach($status);
-
-                        /**
-                         * Whatsapp
-                         */
-                        $phone = '';
-                        $customer_id = $request->input('customer_id');
-                        $customer = Customer::find($customer_id);
-                        if ($customer)
-                            $phone = $customer->phone;
-
-                        $text = 'No Resi: ' . $milliseconds;
-                        $data = array(
-                            'phone' => $phone,
-                            'customer'  => $order->customer,
-                            'order'  => $order,
-                            'text'  => $text
-                        );
-
-
-                        /**  */
-                        if ($order) {
-                            // $message = 'No resi '. $order->no_resi;
-                            $message = 'No resi <a href="' . url('/order/' . $order->id . '/print') . '" target="__blank">' . $order->no_resi . '</a>';
-                            $success = true;
-                        } else {
-
-                            $message = 'Gagal simpan!';
-                            $success = false;
-                        }
-                    } else {
-
-                        $message = 'Pilih transportasi type (Udara / Laut)!';
-                        $success = false;
-                    }
-                } else {
-
-                    $message = 'Tanggal masih kosong!';
-                    $success = false;
+    
+        // =====================
+        // VALIDASI FIELD UTAMA
+        // =====================
+        if (!$request->filled('customer_id')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Pelanggan tidak terdeteksi! Coba pilih pelanggan lagi',
+                'data'    => null
+            ]);
+        }
+    
+        if (!$request->filled('subdivision_id') || !$request->filled('subdivision_id_from')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Tujuan masih kosong!',
+                'data'    => null
+            ]);
+        }
+    
+        if (!$request->filled('date')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Tanggal masih kosong!',
+                'data'    => null
+            ]);
+        }
+    
+        if (!$request->filled('transportation_type')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Pilih transportasi type (Udara / Laut)!',
+                'data'    => null
+            ]);
+        }
+    
+        // =====================
+        // CEK DUPLIKASI ORDER
+        // Mencegah double submit berdasarkan customer, tujuan, tanggal, dan transportasi
+        // =====================
+        $duplicate = Order::where('customer_id',       $request->input('customer_id'))
+            ->where('subdivision_id',      $request->input('subdivision_id'))
+            ->where('subdivision_id_from', $request->input('subdivision_id_from'))
+            ->where('date',                $request->input('date'))
+            ->where('transportation_type', $request->input('transportation_type'))
+            ->where('user_id',             \Auth::user()->id)
+            ->whereBetween('created_at', [
+                    date('Y-m-d H:i:s',strtotime('-30 seconds')), // toleransi 30 detik
+                    date('Y-m-d H:i:s')
+                ])
+            ->first();
+    
+        if ($duplicate) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Order duplikat terdeteksi! Order dengan data yang sama sudah pernah dibuat hari ini. No Resi: ' . $duplicate->no_resi,
+                'data'    => null
+            ]);
+        }
+    
+        // =====================
+        // PROSES SIMPAN ORDER
+        // Dibungkus DB::transaction agar semua tersimpan atau tidak sama sekali
+        // =====================
+        try {
+            $result = DB::transaction(function () use ($request) {
+    
+                $milliseconds = round(microtime(true) * 1000);
+    
+                // Ambil hanya field yang diperlukan, hindari mass assignment dari $request->all()
+                $orderData = $request->only([
+                    'customer_id',
+                    'subdivision_id',
+                    'subdivision_id_from',
+                    
+                    'weight_item',
+                    'weight_volume_length',
+                    'weight_volume_breadth',
+                    'weight_volume_height',
+                    'weight_volume',
+                    'weight',
+                    'postal_fee',
+            
+                    'cod_fee',
+                    'packing_fee',
+                    'pick_up_fee',
+                    'other_fee',
+            
+                    'total_fee',
+                    // 'unit',
+            
+                    'date',
+                    'transportation_type',
+                    'description',
+                    'is_send_bill',
+                    'info'
+                ]);
+    
+                $orderData['no_resi']  = 'HBB' . $milliseconds;
+                $orderData['user_id']  = \Auth::user()->id;
+    
+                $order = Order::create($orderData);
+    
+                if (!$order) {
+                    throw new \Exception('Gagal membuat order!');
                 }
-            } else {
-
-                $message = 'Tujuan masih kosong!';
-                $success = false;
-            }
-        } else {
-
-            $message = 'Pelanggan tidak terdeteksi! Coba pilih pelanggan lagi';
-            $success = false;
+    
+                // =====================
+                // SIMPAN FEE
+                // =====================
+                if ($request->has('fee_type') && is_array($request->input('fee_type'))) {
+                    $fee_order = [];
+    
+                    foreach ($request->input('fee_type') as $key => $fee) {
+                        $fee_order[] = [
+                            'order_id' => $order->id,
+                            'fee_id'   => $fee,
+                            'fee'      => $request->input('fee')[$key] ?? 0,
+                        ];
+                    }
+    
+                    if (!empty($fee_order)) {
+                        DB::table('fee_order')->insert($fee_order);
+                    }
+                }
+    
+                // =====================
+                // SIMPAN FOTO OPSIONAL
+                // =====================
+                if ($request->has('input_foto') && is_array($request->input('input_foto'))) {
+                    $order_foto = [];
+    
+                    foreach ($request->input('input_foto') as $key => $foto) {
+                        if ($foto != '') {
+                            $foto_name = $this->uploadImage2($foto, $milliseconds, ($key + 3), 'order_fotos');
+    
+                            $order_foto[] = [
+                                'order_id' => $order->id,
+                                'foto'     => $foto_name,
+                            ];
+                        }
+                    }
+    
+                    if (!empty($order_foto)) {
+                        DB::table('order_fotos')->insert($order_foto);
+                    }
+                }
+    
+                // =====================
+                // SIMPAN STATUS AWAL
+                // =====================
+                $foto_name  = $this->uploadImage2($request->input('input_foto1'), $milliseconds, 1, 'order_status');
+                $foto_name2 = $this->uploadImage2($request->input('input_foto2'), $milliseconds, 2, 'order_status');
+    
+                $status = [
+                    [
+                        'user_id'     => \Auth::user()->id,
+                        'status_id'   => 1,
+                        'date'        => ($request->input('date') < date('Y-m-d')) ? date('Y-m-d') : $request->input('date'),
+                        'description' => 'created by system',
+                        'foto'        => $foto_name,
+                        'foto2'       => $foto_name2,
+                    ]
+                ];
+    
+                $order->statuses()->attach($status);
+    
+                return [
+                    'order'        => $order,
+                    'milliseconds' => $milliseconds,
+                ];
+            });
+    
+            // =====================
+            // RESPONSE SUKSES
+            // =====================
+            $order = $result['order'];
+    
+            return response()->json([
+                'success' => true,
+                'message' => 'No resi <a href="' . url('/order/' . $order->id . '/print') . '" target="__blank">' . $order->no_resi . '</a>',
+                'data'    => $order,
+            ]);
+    
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal simpan! ' . $e->getMessage(),
+                'data'    => null,
+            ]);
         }
-
-
-        return response()->json(['success' => $success, 'message' => $message, 'data' => $data]);
     }
 
 
@@ -995,7 +1251,7 @@ class OrderController extends Controller
                     array(
                         'user_id' => \Auth::user()->id,
                         'status_id' => $status_id, // $request->input('status_id'),
-                        'date' => $request->input('date'),
+                       'date' => ($request->input('date') < date('Y-m-d')) ? date('Y-m-d') : $request->input('date'),
                         'method_id' => $request->input('method_id'),
                         'bank' => $request->input('bank'),
                         'description' => $request->input('description') . $penyerahan,
@@ -1126,8 +1382,8 @@ class OrderController extends Controller
             ->with('orderFees')
             ->where('id', $id)
             ->first();
-        $qr = base64_encode(QrCode::format('svg')->size(80)->errorCorrection('H')->generate($order->no_resi));
-        $pdf = PDF::loadview('pages/order/print', ['order' => $order, 'qr' => $qr])->setPaper(array(0, 0, 160, 330));
+        $qr = base64_encode(QrCode::format('svg')->size(100)->errorCorrection('H')->generate($order->no_resi));
+        $pdf = PDF::loadview('pages/order/print', ['order' => $order, 'qr' => $qr])->setPaper(array(0, 0, 160, 370));
         // return $pdf->download('order_'.$id);
         return $pdf->stream('order_' . $id . '.pdf');
     }
@@ -1366,8 +1622,15 @@ class OrderController extends Controller
         $method_id = $request->input('method_id');
         $bank = $request->input('bank');
         $orders = $request->input('id_order');
+        $keterangan = $request->input('keterangan') != '-' ? 'Keterangan : '.$request->input('keterangan') : '';
         $foto_pembayaran = null;
         $foto_diterima = null;
+        
+        // cek hari minggu : 0
+        
+        $hariIni = date('w');
+        
+        
         if ($foto_bayar !== null) {
              $foto_pembayaran = $this->simpanFoto($foto_bayar, $milliseconds, 2);
         }
@@ -1404,7 +1667,7 @@ class OrderController extends Controller
                             $order_status->foto =  $foto_pembayaran;
                         }
                         $order_status->date = date('Y-m-d');
-                        $order_status->description = 'Pembayaran telah diterima';
+                        $order_status->description = 'Pembayaran telah diterima '.$keterangan;
                         $order_status->save();
                      }
                 } else {
@@ -1440,7 +1703,28 @@ class OrderController extends Controller
                         $order_status->description = 'Barang siap di ambil';
                         $order_status->save();
                     }
+                    // if ($cek_diterima == 0) {
+                    //     $order_status = new Orderstatus();
+                    //     $order_status->user_id = Auth::user()->id;
+                    //     $order_status->order_id = $order_id;
+                    //     $order_status->status_id = 7;
+                    //     $order_status->method_id = $method_id;
+                    //     $order_status->bank = $bank;
+                    //     if ($request->hasFile('foto_terima') != null) {
+                    //         $order_status->foto =  $foto_diterima;
+                    //     }
+                    //     $order_status->date = date('Y-m-d');
+                    //     $order_status->description = 'Peket telah diterima ' .$keterangan;
+                    //     $order_status->save();
+                    // }
                     if ($cek_diterima == 0) {
+                        if ($hariIni == 0) {
+                            return response()->json([
+                                'alert'   => 'alert-danger',
+                                'message' => 'Status "Penerimaan paket" tidak dapat diinput pada hari Minggu.'
+                            ]);
+                        }
+    
                         $order_status = new Orderstatus();
                         $order_status->user_id = Auth::user()->id;
                         $order_status->order_id = $order_id;
@@ -1448,10 +1732,10 @@ class OrderController extends Controller
                         $order_status->method_id = $method_id;
                         $order_status->bank = $bank;
                         if ($request->hasFile('foto_terima') != null) {
-                            $order_status->foto =  $foto_diterima;
+                            $order_status->foto = $foto_diterima;
                         }
                         $order_status->date = date('Y-m-d');
-                        $order_status->description = 'Peket telah diterima';
+                        $order_status->description = 'Peket telah diterima '.$keterangan;
                         $order_status->save();
                     }
                 }

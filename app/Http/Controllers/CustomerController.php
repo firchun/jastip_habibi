@@ -218,52 +218,149 @@ class CustomerController extends Controller
             return DataTables::of($customers)->make(true);
         }
 
+    // public function getBill($transfortasi_type, $status_done, $order_done)
+    // {
+    //     // $customers = Customer::join('orders as b', 'b.customer_id', '=', 'customers.id')
+    //     //     ->with(['orders' => function($filter) use($transfortasi_type, $order_done) {
+    //     //         $filter->where('orders.transportation_type', $transfortasi_type);
+                
+    //     //         if($order_done == 1) {
+    //     //             $filter = $filter->whereNotIn('orders.id', function($query) use($transfortasi_type) {
+    //     //                 $query->select('order_id')->from('order_status')->whereIn('status_id', [5, 6, 7]);
+    //     //             });
+    //     //         }
+    //     //     }])
+    //     //     // ->with('orders.orderFees')
+    //     //     ->select('customers.*')
+    //     //     ->where('b.transportation_type', $transfortasi_type);
+
+    //     //     if($order_done == 1) {
+    //     //         $customers = $customers->whereNotIn('b.id', function($query) {
+    //     //             $query->select('order_id')->from('order_status')->whereIn('status_id', [5, 6, 7]);
+    //     //         });
+    //     //     }
+
+    //     //     if($status_done == 1) {
+    //     //         $customers = $customers->where('b.is_send_bill', 0);
+    //     //     }
+
+    //     //     $customers = $customers->distinct()
+    //     //     ->get();
+        
+    //     $status_done = (int) $status_done;
+    //     $order_done = (int) $order_done;
+    //   $customers = Customer::whereHas('orders', function ($q) use ($transfortasi_type, $order_done, $status_done) {
+
+    //         $q->where('transportation_type', $transfortasi_type);
+        
+    //         if ($order_done == 1) {
+    //             $q->whereDoesntHave('statuses', function ($s) {
+    //                 $s->whereIn('status_id', [6,7]);
+    //             });
+    //         }
+        
+    //         if ($status_done == 1) {
+    //             $q->where('is_send_bill', 0);
+    //         }
+        
+    //     })
+        
+    //     ->with(['orders' => function ($q) use ($transfortasi_type, $order_done, $status_done) {
+        
+    //         $q->where('transportation_type', $transfortasi_type);
+        
+    //         if ($order_done == 1) {
+    //             $q->whereDoesntHave('statuses', function ($s) {
+    //                 $s->whereIn('status_id', [6,7]);
+    //             });
+    //         }
+        
+    //         if ($status_done == 1) {
+    //             $q->where('is_send_bill', 0);
+    //         }
+        
+    //     }])
+        
+    //     ->select('id','name','phone')
+    //     ->get();
+
+    //         /*
+    //         ->map(function($item, $key) use($status_done) {
+
+    //             if($status_done == 1) {
+
+
+
+    //             } else {
+
+    //                 return $item;
+    //             }
+                
+    //         })->reject(function ($value) {
+    //             return $value === null;
+    //         });
+    //         */
+
+    //     return Datatables::of($customers)->make(true);
+    // }
     public function getBill($transfortasi_type, $status_done, $order_done)
     {
-        $customers = Customer::join('orders as b', 'b.customer_id', '=', 'customers.id')
-            ->with(['orders' => function($filter) use($transfortasi_type, $order_done) {
-                $filter->where('orders.transportation_type', $transfortasi_type);
-                
-                if($order_done == 1) {
-                    $filter = $filter->whereNotIn('orders.id', function($query) use($transfortasi_type) {
-                        $query->select('order_id')->from('order_status')->whereIn('status_id', [5, 6, 7]);
-                    });
-                }
-            }])
-            // ->with('orders.orderFees')
-            ->select('customers.*')
-            ->where('b.transportation_type', $transfortasi_type);
-
-            if($order_done == 1) {
-                $customers = $customers->whereNotIn('b.id', function($query) {
-                    $query->select('order_id')->from('order_status')->whereIn('status_id', [5, 6, 7]);
+        $status_done = (int) $status_done;
+        $order_done  = (int) $order_done;
+        $date_start = now()->subMonths(6)->format('Y-m-d');
+        $date_end   = now()->format('Y-m-d');
+    
+        $customers = Customer::whereHas('orders', function ($q) use ($transfortasi_type, $order_done, $status_done, $date_start, $date_end) {
+    
+            $q->where('transportation_type', $transfortasi_type)
+            ->whereBetween('date', [$date_start, $date_end]);
+    
+            if ($order_done == 1) {
+                $q->whereDoesntHave('statuses', function ($s) {
+                    $s->whereIn('status_id', [6, 7]);
                 });
             }
-
-            if($status_done == 1) {
-                $customers = $customers->where('b.is_send_bill', 0);
+    
+            if ($status_done == 1) {
+                $q->where('is_send_bill', 0);
             }
-
-            $customers = $customers->distinct()
-            ->get();
-
-            /*
-            ->map(function($item, $key) use($status_done) {
-
-                if($status_done == 1) {
-
-
-
-                } else {
-
-                    return $item;
-                }
-                
-            })->reject(function ($value) {
-                return $value === null;
+    
+            // ✅ Tambahan: pastikan customer punya minimal 1 order yang belum lunas
+            // Exclude order yang statusnya sudah paid (status_id = 5)
+            $q->whereDoesntHave('statuses', function ($s) {
+                $s->whereIn('status_id', [7]);
             });
-            */
-
+    
+        })
+        ->with(['orders' => function ($q) use ($transfortasi_type, $order_done, $status_done, $date_start, $date_end) {
+    
+            $q->where('transportation_type', $transfortasi_type)
+              ->whereBetween('date', [$date_start, $date_end]);
+    
+            if ($order_done == 1) {
+                $q->whereDoesntHave('statuses', function ($s) {
+                    $s->whereIn('status_id', [6, 7]);
+                });
+            }
+    
+            if ($status_done == 1) {
+                $q->where('is_send_bill', 0);
+            }
+    
+            // ✅ Samakan filter dengan whereHas di atas
+            $q->whereDoesntHave('statuses', function ($s) {
+                $s->whereIn('status_id', [7]);
+            });
+    
+        }])
+        ->select('id', 'name', 'phone')
+        ->get()
+        // ✅ Filter customer yang orders-nya kosong setelah eager load
+        ->filter(function ($customer) {
+            return $customer->orders->isNotEmpty();
+        })
+        ->values(); // reset index
+    
         return Datatables::of($customers)->make(true);
     }
 

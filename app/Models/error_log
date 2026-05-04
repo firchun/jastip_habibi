@@ -1,0 +1,272 @@
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php on line 8
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php on line 8
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Auth\User" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php on line 10
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Auth\User" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php on line 10
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php on line 8
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Auth\User" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php on line 10
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Carton.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/CartonOrder.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Customer.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Fee.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Order.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderDeleted.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderFoto.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/OrderOpname.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Orderstatus.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/PaymentMethod.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/ProofPayment.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Rating.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Status.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivision.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Subdivisions.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Model" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/Transportation.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Auth\User" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Models/User.php on line 10

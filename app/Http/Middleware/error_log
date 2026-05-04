@@ -1,0 +1,56 @@
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Auth\Middleware\Authenticate" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/Authenticate.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/Authenticate.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Cookie\Middleware\EncryptCookies" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/EncryptCookies.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/EncryptCookies.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/PreventRequestsDuringMaintenance.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/PreventRequestsDuringMaintenance.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\TrimStrings" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrimStrings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrimStrings.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Middleware\TrustHosts" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustHosts.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustHosts.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Fideloper\Proxy\TrustProxies" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustProxies.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustProxies.php on line 8
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\VerifyCsrfToken" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/VerifyCsrfToken.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/VerifyCsrfToken.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Auth\Middleware\Authenticate" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/Authenticate.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/Authenticate.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Cookie\Middleware\EncryptCookies" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/EncryptCookies.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/EncryptCookies.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/PreventRequestsDuringMaintenance.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/PreventRequestsDuringMaintenance.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\TrimStrings" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrimStrings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrimStrings.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Http\Middleware\TrustHosts" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustHosts.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustHosts.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Fideloper\Proxy\TrustProxies" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustProxies.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/TrustProxies.php on line 8
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Middleware\VerifyCsrfToken" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/VerifyCsrfToken.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Middleware/VerifyCsrfToken.php on line 7

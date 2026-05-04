@@ -75,7 +75,8 @@ class ProofPaymentController extends Controller
                 }
             } catch (\Exception $e) {
                 // Tangani error jika terjadi
-                echo "Gagal mengupload foto dengan ID " . $item->id . " ke Google Drive: " . $e->getMessage() . "\n";
+                // echo "Gagal mengupload foto dengan ID " . $item->id . " ke Google Drive: " . $e->getMessage() . "\n";
+                // Log::error("Gagal mengupload foto dengan ID {$item->id} ke Google Drive: " . $e->getMessage());
             }
         }
 

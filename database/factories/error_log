@@ -1,0 +1,16 @@
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Factories\Factory" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php on line 9
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Factories\Factory" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php on line 9
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Factories\Factory" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php on line 9
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Eloquent\Factories\Factory" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/factories/UserFactory.php on line 9

@@ -93,6 +93,8 @@
                                             pembayaran</span>
                                     </div>
                                     <hr>
+                                    <label>Keterangan</label>
+                                    <textarea name="keterangan" class="form-control">-</textarea>
                                 </div>
                                 <button type="button" class="btn btn-primary font-weight-bold" id="simpan_data">
                                     <div class="spinner-border spinner-border-sm add-save-loading text-white"
@@ -1071,6 +1073,7 @@
                         $('#pembayaran_only').val('');
                         $('#bank').val('');
                         $('#method_id').val('');
+                        $('#keterangan').val('');
                         $('#outputDatas').val('');
                         $('#table-list tbody').empty();
                         // alert(response.message);

@@ -36,27 +36,7 @@
 
     @if (!Auth::user()->isDisabled())
         <br /><!-- Just so that JSFiddle's Result label doesn't overlap the Chart -->
-        
-        @php
-            
-            $dataPoints = [];
-            foreach ($data_udara_sudah as $udara_s) {
-                array_push($dataPoints, ['label' => $udara_s->tanggal, 'y' => $udara_s->count]);
-            }
-            $dataPoints2 = [];
-            foreach ($data_udara_belum as $udara_b) {
-                array_push($dataPoints2, ['label' => $udara_b->tanggal, 'y' => $udara_b->count]);
-            }
-            $dataPointsLaut = [];
-            foreach ($data_laut_sudah as $laut_s) {
-                array_push($dataPointsLaut, ['label' => $laut_s->tanggal, 'y' => $laut_s->count]);
-            }
-            $dataPointsLaut2 = [];
-            foreach ($data_laut_belum as $laut_b) {
-                array_push($dataPointsLaut2, ['label' => $laut_b->tanggal, 'y' => $laut_b->count]);
-            }
-        @endphp
-
+       
 
 
 
@@ -207,86 +187,101 @@
 
 
         </div>
-        <div class="row">
-            <div class="col-lg-6 col-md-6">
-                <div class="card card-custom bg-warning text-white gutter-b">
-                    <div class="card-body">
-                        <div class="d-flex">
-                            <span class="svg-icon svg-icon-4x svg-icon-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                    width="50px" height="50px" viewBox="0 0 24 24" version="1.1">
-                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                        <rect x="0" y="0" width="24" height="24" />
-                                        <path
-                                            d="M20.4061385,6.73606154 C20.7672665,6.89656288 21,7.25468437 21,7.64987309 L21,16.4115967 C21,16.7747638 20.8031081,17.1093844 20.4856429,17.2857539 L12.4856429,21.7301984 C12.1836204,21.8979887 11.8163796,21.8979887 11.5143571,21.7301984 L3.51435707,17.2857539 C3.19689188,17.1093844 3,16.7747638 3,16.4115967 L3,7.64987309 C3,7.25468437 3.23273352,6.89656288 3.59386153,6.73606154 L11.5938615,3.18050598 C11.8524269,3.06558805 12.1475731,3.06558805 12.4061385,3.18050598 L20.4061385,6.73606154 Z"
-                                            fill="#000000" opacity="0.3" />
-                                        <polygon fill="#000000"
-                                            points="14.9671522 4.22441676 7.5999999 8.31727912 7.5999999 12.9056825 9.5999999 13.9056825 9.5999999 9.49408582 17.25507 5.24126912" />
-                                    </g>
-                                </svg></span>
-                            <div class="px-3">
-
-                                <span>Orders Udara</span>
-                                <div> <span class="fw-bold h1">{{ number_format($orders_udara, '0', ',', '.') }}</span>
-                                    <small class=" pl-3">Paket</small>
-                                </div>
-                            </div>
-                            <div class="pl-3 border-left">
-                                <p><span class="fw-bold"> {{ $not_carton_udara }}</span> <small> Not in Cartons</small><br>
-                                    <span class="fw-bold"> {{ $not_taken_udara }}</span>
-                                    <small> Not Taken </small>
-                                    <br><span class="fw-bold"> {{ $not_paid_udara }}</span> <small> Not Paid</small>
-                                </p>
-                            </div>
-                        </div>
-
-
-
-                    </div>
-
+        @if ($unBilledCustomers > 0)
+            <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center justify-content-between mb-4 p-4 h4" role="alert">
+                <div>
+                    <i class="fa fa-exclamation-triangle mr-2 text-white"></i>
+                    <strong>Tagihan Belum Dikirim!</strong>
+                    Terdapat 
+                    <strong>{{ number_format($unBilledOrders) }} paket</strong> 
+                    dari 
+                    <strong>{{ number_format($unBilledCustomers) }} pelanggan</strong> 
+                    yang belum dikirimkan tagihannya.
                 </div>
-
+                <div class="ml-2">
+                    <a href="{{ url('customer/bill') }}" class="btn btn-lg btn-danger btn-outline-white font-weight-bold">
+                        <i class="fa fa-paper-plane mr-1"></i> Kirim Sekarang!
+                    </a>
+                    <!--<button type="button" class="close ml-2" data-dismiss="alert" aria-label="Close">-->
+                    <!--    <span aria-hidden="true">&times;</span>-->
+                    <!--</button>-->
+                </div>
             </div>
-            <div class="col-lg-6 col-md-6">
-                <div class="card card-custom bg-danger text-white gutter-b">
-                    <div class="card-body">
-                        <div class="d-flex">
-                            <span class="svg-icon svg-icon-4x svg-icon-white">
-                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                    width="50px" height="50px" viewBox="0 0 24 24" version="1.1">
-                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                        <rect x="0" y="0" width="24" height="24" />
-                                        <path
-                                            d="M20.4061385,6.73606154 C20.7672665,6.89656288 21,7.25468437 21,7.64987309 L21,16.4115967 C21,16.7747638 20.8031081,17.1093844 20.4856429,17.2857539 L12.4856429,21.7301984 C12.1836204,21.8979887 11.8163796,21.8979887 11.5143571,21.7301984 L3.51435707,17.2857539 C3.19689188,17.1093844 3,16.7747638 3,16.4115967 L3,7.64987309 C3,7.25468437 3.23273352,6.89656288 3.59386153,6.73606154 L11.5938615,3.18050598 C11.8524269,3.06558805 12.1475731,3.06558805 12.4061385,3.18050598 L20.4061385,6.73606154 Z"
-                                            fill="#000000" opacity="0.3" />
-                                        <polygon fill="#000000"
-                                            points="14.9671522 4.22441676 7.5999999 8.31727912 7.5999999 12.9056825 9.5999999 13.9056825 9.5999999 9.49408582 17.25507 5.24126912" />
-                                    </g>
-                                </svg></span>
-                            <div class="px-3">
-
-                                <span>Orders Laut</span>
-                                <div> <span
-                                        class="fw-bold h1">{{ number_format($orders_laut, '0', ',', '.') }}</span><small
-                                        class=" pl-3">Paket</small>
-                                </div>
-                            </div>
-                            <div class="pl-3 border-left">
-                                <p><span class="fw-bold"> {{ $not_carton_laut }}</span> <small> Not in Cartons</small><br>
-                                    <span class="fw-bold"> {{ $not_taken_laut }}</span>
-                                    <small> Not Taken</small>
-                                    <br><span class="fw-bold"> {{ $not_paid_laut }}</span> <small> Not Paid</small>
-                                </p>
-                            </div>
-                        </div>
-
-
+        @else
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <i class="fa fa-check-circle mr-2"></i>
+                <strong>Semua tagihan sudah dikirim!</strong>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        @endif
+        {{-- Alert Selisih Opname --}}
+       
+            <div id="alert-opname" class="alert alert-danger alert-dismissible fade show mb-4 d-none" role="alert">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <i class="fa fa-exclamation-circle mr-2"></i>
+                        <strong>Selisih Opname!</strong>
+                        Terdapat <strong id="opname-count">0</strong> dengan ongkir Rp <strong id="opname-fee">0</strong> paket bulan ini yang 
+                        <strong>belum diterima</strong> dan <strong>tidak ada di data opname</strong>.
                     </div>
-
+                    <div class="ml-3">
+                       <button class="btn btn-sm btn-danger font-weight-bold" id="btn-lihat-opname">
+                            <i class="fa fa-eye mr-1"></i> Lihat Data
+                        </button>
+                       
+                    </div>
                 </div>
+            </div>
+        
+            <div id="alert-opname-ok" class="alert alert-success alert-dismissible fade show mb-4 d-none" role="alert">
+                <i class="fa fa-check-circle mr-2"></i>
+                <strong>Opname bulan ini lengkap!</strong> Tidak ada selisih data paket.
+                
+            </div>
+        
 
+        {{-- Modal Selisih Opname --}}
+       <div id="modalSelisihOpname" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; overflow-y:auto;">
+    <div style="background:#fff; margin:40px auto; max-width:800px; border-radius:8px; overflow:hidden;">
+        <div style="background:#dc3545; color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+            <h5 style="margin:0;">
+                <i class="fa fa-exclamation-circle mr-2"></i>
+                Paket Belum Diterima & Tidak Ada di Opname
+                <small style="font-size:12px; margin-left:8px;">Bulan {{ date('F Y') }}</small>
+            </h5>
+            <span id="close-opname-modal" style="cursor:pointer; font-size:20px;">&times;</span>
+        </div>
+        <div style="padding:20px;">
+            <div id="opname-loading" class="text-center py-4">
+                <p class="text-muted">Memuat data...</p>
+            </div>
+            <div id="opname-table-wrap" class="d-none">
+                <p class=" mb-3">
+                    Total selisih: <strong id="opname-count-modal" class="text-danger">0</strong> paket, dengan Ongkir : Rp <strong id="opname-fee-modal" class="text-danger">0</strong>
+                </p>
+                <div class="table-responsive">
+                    <table id="opname-datatable" class="table table-bordered table-hover table-sm" style="width:100%">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Nama Customer</th>
+                                <th>No Resi</th>
+                                <th>Harga</th>
+                                <th>Transportasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opname-tbody"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
+        <div style="padding:12px 20px; border-top:1px solid #dee2e6; text-align:right;">
+            <button id="close-opname-modal-btn" class="btn btn-secondary">Tutup</button>
+        </div>
+    </div>
+</div>
     @endif
 
     @if (Auth::user()->isAdministrator() || Auth::user()->isAdmin())
@@ -427,8 +422,115 @@
     
     <script src="{{ asset('js/pages/widgets.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/pages/features/charts/apexcharts.js?v=7.2.8') }}"></script>
-
+    <link href="{{ asset('plugins/custom/datatables/datatables.bundle.css') }}" rel="stylesheet" type="text/css"/>
+<script src="{{ asset('plugins/custom/datatables/datatables.bundle.js') }}" type="text/javascript"></script>
     <script>
+    
+    // Buka modal
+    $('#btn-lihat-opname').on('click', function() {
+        $('#modalSelisihOpname').show();
+    });
+    
+    // Tutup modal
+    $('#close-opname-modal, #close-opname-modal-btn').on('click', function() {
+        $('#modalSelisihOpname').hide();
+    });
+    
+    // Klik backdrop tutup modal
+    $('#modalSelisihOpname').on('click', function(e) {
+        if ($(e.target).is('#modalSelisihOpname')) {
+            $('#modalSelisihOpname').hide();
+        }
+    });
+        // Load selisih opname
+        var opnameTable = null;
+        
+        $.getJSON("{{ url('/') }}/dashboard/opname-selisih", function(res) {
+            if (res.total > 0) {
+                $('#opname-count').text(res.total);
+                $('#opname-fee').text(res.fee.toLocaleString('id-ID'));
+                $('#alert-opname').removeClass('d-none');
+            } else {
+                $('#alert-opname-ok').removeClass('d-none');
+            }
+        
+            $('#opname-count-modal').text(res.total);
+            $('#opname-fee-modal').text(res.fee.toLocaleString('id-ID'));
+            $('#opname-loading').addClass('d-none');
+            $('#opname-table-wrap').removeClass('d-none');
+        
+            // Destroy dulu kalau sudah pernah diinit
+            if (opnameTable) {
+                opnameTable.destroy();
+                $('#opname-tbody').empty();
+            }
+        
+            var rows = [];
+            $.each(res.data, function(i, item) {
+                var badge = item.transportation_type === 'Udara'
+                    ? '<span class="badge badge-info">Udara</span>'
+                    : '<span class="badge badge-warning">Laut</span>';
+        
+               rows.push({
+                    no       : i + 1,
+                    customer : item.customer_name,
+                    date     : item.date,
+                    no_resi  : '<a href="{{ url("/") }}/order/' + item.id + '" target="_blank">' + item.no_resi + '</a>',
+                    harga    : 'Rp. ' + Number(item.total_fee).toLocaleString('id-ID'),
+                    type     : badge
+                });
+            });
+        
+            opnameTable = $('#opname-datatable').DataTable({
+                data: rows,
+                  columns: [
+                    { title: '#', data: 'no', width: '5%' },
+                    { 
+                        title: 'Nama Customer', 
+                        data: 'customer',
+                        render: function(data, type, row) {
+                            return data + '<br><small class="text-danger">' + row.date + '</small>';
+                        }
+                    },
+                    { 
+                        title: 'No Resi', 
+                        data: 'no_resi',
+                        render: function(data, type, row) {
+                            return data;
+                        }
+                    },
+                    { title: 'Harga', data: 'harga' },
+                    { 
+                        title: 'Transportasi', 
+                        data: 'type', 
+                        width: '12%',
+                        render: function(data, type, row) {
+                            return data;
+                        }
+                    }
+                ],
+                order: [[0, 'asc']],
+                pageLength: 10,
+                lengthMenu: [10, 25, 50],
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ - _END_ dari _TOTAL_ data",
+                    paginate: {
+                        first: "Pertama",
+                        last: "Terakhir",
+                        next: "Next",
+                        previous: "Prev"
+                    },
+                    emptyTable: "Tidak ada data"
+                },
+                order: [[0, 'asc']],
+                responsive: true
+            });
+        });
+    
+
+    
         @if (Auth::user()->isAdministrator() || Auth::user()->isAdmin())
 
 

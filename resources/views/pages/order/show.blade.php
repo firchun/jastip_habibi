@@ -550,7 +550,7 @@
             $.each(data['data'], function(key, val) {
                 var image = val.foto ? `<br/>
                     <div class="symbol symbol-50 symbol-lg-120">
-                        <a href="${val.foto_url || '{{ asset('img/fotos/') }}' + val.foto}" class="btn btn-sm btn-primary" target="__blank">
+                        <a href="${val.foto_url || '{{  url('/') }}/img/fotos/' + val.foto}" class="btn btn-sm btn-primary" target="__blank">
                             View Image 1
                         </a>
                     </div>` : '';
@@ -572,20 +572,39 @@
                             </a>
                         </div>`;
                 });
+                //tambahan
+                var userRole = {{ Auth::user()->role ?? 0 }};
     
                 var description = `${val.description} ${image} ${image2} ${images}`;
-    
+                //tambahan
+                var deleteButton = userRole === 1 ? `
+                    <button class="btn btn-sm btn-clean btn-icon" onclick="removeStatusById(${val.id})">
+                        <i class="la la-trash"></i>
+                    </button>
+                ` : '';
+                
                 items.push(`<tr>
                 <td>${val.date}</td>
                 <td>${val.status_name}</td>
                 <td>${description}</td>
                 <td>${val.name}</td>
-                <td>
-                    <button class="btn btn-sm btn-clean btn-icon" onclick="removeStatusById(${val.id})">
-                        <i class="la la-trash"></i>
-                    </button>
-                </td>
+               
+                <td>${deleteButton}</td>
             </tr>`);
+            
+            //metode lama
+            
+            // items.push(`<tr>
+            //     <td>${val.date}</td>
+            //     <td>${val.status_name}</td>
+            //     <td>${description}</td>
+            //     <td>${val.name}</td>
+            //     <td>
+            //         <button class="btn btn-sm btn-clean btn-icon" onclick="removeStatusById(${val.id})">
+            //             <i class="la la-trash"></i>
+            //         </button>
+            //     </td>
+            // </tr>`);
 
             });
     

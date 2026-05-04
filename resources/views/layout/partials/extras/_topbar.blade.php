@@ -147,7 +147,7 @@
                             Pembayaran</span>
                         <span class="symbol symbol-35 symbol-light-success">
                             <span
-                                class="badge badge-square badge-danger">{{ App\Models\ProofPayment::where('is_verified', 0)->count() }}</span>
+                                class="badge badge-square badge-danger">{{ App\Models\ProofPayment::where('is_verified', 0)->where('foto_url','!=',null)->count() }}</span>
                     </a>
                 </div>
             @endif

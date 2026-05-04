@@ -1,0 +1,20 @@
+[21-Jan-2025 09:07:40 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface 'Illuminate\Contracts\Queue\ShouldQueue' not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php on line 19
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Queue\ShouldQueue" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php on line 19
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Queue\ShouldQueue" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php on line 19
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Queue\ShouldQueue" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php on line 19
+[01-Feb-2026 07:54:20 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Interface "Illuminate\Contracts\Queue\ShouldQueue" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Jobs/UploadImage.php on line 19

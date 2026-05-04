@@ -1,6 +1,7 @@
 /node_modules
 /storage/*.key
 /vendor
+/public/img/fotos
 .env
 .env.backup
 .phpunit.result.cache

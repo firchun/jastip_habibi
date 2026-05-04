@@ -1,0 +1,8 @@
+[30-Jan-2026 14:50:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/jasa6779/public_html/new.jastiphabibi.id/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/tests/TestCase.php on line 7
+[01-Feb-2026 07:54:17 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/jasa6779/public_html/new.jastiphabibi.id/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/tests/TestCase.php on line 7

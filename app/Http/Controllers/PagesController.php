@@ -32,83 +32,31 @@ class PagesController extends Controller
     }
     public function index()
     {
-        // grafik harian
+         $date_start = now()->subMonths(6)->format('Y-m-d');
+        $date_end   = now()->format('Y-m-d');
+        
+        // belum kirim tagihan
+        $unBilledOrders = \App\Models\Order::where('is_send_bill', 0)
+            ->whereBetween('date', [$date_start, $date_end])
+            ->whereDoesntHave('statuses', function($q) {
+                $q->whereIn('status_id', [5, 6, 7]);
+            })
+            ->count();
+        
+        $unBilledCustomers = \App\Models\Customer::whereHas('orders', function($q)  use ($date_start, $date_end){
+            $q->where('is_send_bill', 0)
+              ->whereBetween('date', [$date_start, $date_end])
+              ->whereDoesntHave('statuses', function($s) {
+                  $s->whereIn('status_id', [5, 6, 7]);
+              });
+        })
+        ->count();
 
-        $data_udara_sudah = DB::table('orders')
-            ->select(DB::raw('date as tanggal,count(*) as count'))
-            ->whereIn('id', function ($query) {
-                $query->select('order_id')->from('order_status')->where('status_id', [7]);
-            })
-            ->where('date', '>=', '2022-06-13')
-            ->whereIn('transportation_type', [1])
-            ->groupBy('date')
-            ->get();
-
-        $data_udara_belum = DB::table('orders')
-            ->select(DB::raw('date as tanggal,count(*) as count'))
-            ->whereNotIn('id', function ($query) {
-                $query->select('order_id')->from('order_status')->where('status_id', [7]);
-            })
-            ->where('date', '>=', '2022-06-13')
-            ->whereIn('transportation_type', [1])
-            ->groupBy('date')
-            ->get();
-        $data_laut_sudah = DB::table('orders')
-            ->select(DB::raw('date as tanggal,count(*) as count'))
-            ->whereIn('id', function ($query) {
-                $query->select('order_id')->from('order_status')->where('status_id', [7]);
-            })
-            ->where('date', '>=', '2022-06-13')
-            ->whereIn('transportation_type', [2])
-            ->groupBy('date')
-            ->get();
-
-        $data_laut_belum = DB::table('orders')
-            ->select(DB::raw('date as tanggal,count(*) as count'))
-            ->whereNotIn('id', function ($query) {
-                $query->select('order_id')->from('order_status')->where('status_id', [7]);
-            })
-            ->where('date', '>=', '2022-06-13')
-            ->whereIn('transportation_type', [2])
-            ->groupBy('date')
-            ->get();
+       
         // end grafik harian
         $month = now()->format('m');
         $year = date('Y');
-        $not_carton_udara = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('carton_order');
-        })->whereIn('transportation_type', [1])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
-
-        $not_taken_udara = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', 7);
-        })->whereIn('transportation_type', [1])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
-
-        $not_paid_udara = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', 5);
-        })->whereIn('transportation_type', [1])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
-        $not_carton_laut = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('carton_order');
-        })->whereIn('transportation_type', [2])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
-
-        $not_taken_laut = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', 7);
-        })->whereIn('transportation_type', [2])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
-
-        $not_paid_laut = Order::whereNotIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', 5);
-        })->whereIn('transportation_type', [2])
-            ->where('date', '>=', '2023-04-01')
-            ->count();
+       
         $page_title = 'Dashboard';
         $page_description = '';
         $customers = Customer::all()->count();
@@ -118,34 +66,7 @@ class PagesController extends Controller
         $transportation = Transportation::all()->count();
         $orders_udara = Order::where('transportation_type', [1])->count();
         $orders_laut = Order::where('transportation_type', [2])->count();
-        // udara
-        $udara_diterima = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [7]);
-        })->where('transportation_type', [1])->where('date', '>', '2022-05-31')->count();
-        $udara_sampai = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [4]);
-        })->where('transportation_type', [1])->where('date', '>', '2022-05-31')->count();
-        $udara_pengiriman = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [3]);
-        })->where('transportation_type', [1])->where('date', '>', '2022-05-31')->count();
-        $udara_belum_terima = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [6]);
-        })->where('transportation_type', [1])->where('date', '>', '2022-05-31')->count();
-
-        // laut
-        $laut_diterima = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [7]);
-        })->where('transportation_type', [2])->where('date', '>', '2022-05-31')->count();
-        $laut_sampai = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [4]);
-        })->where('transportation_type', [2])->where('date', '>', '2022-05-31')->count();
-        $laut_pengiriman = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [3]);
-        })->where('transportation_type', [2])->where('date', '>', '2022-05-31')->count();
-        $laut_belum_terima = Order::whereIn('id', function ($query) {
-            $query->select('order_id')->from('order_status')->where('status_id', [6]);
-        })->where('transportation_type', [2])->where('date', '>', '2022-05-31')->count();
-
+       
         return view(
             'pages.dashboard',
             compact(
@@ -155,30 +76,81 @@ class PagesController extends Controller
                 'subdivision',
                 'users',
                 'transportation',
-                'udara_diterima',
-                'udara_sampai',
-                'udara_pengiriman',
-                'udara_belum_terima',
-                'orders_udara',
-                'orders_laut',
-                'laut_diterima',
-                'laut_sampai',
-                'laut_pengiriman',
-                'laut_belum_terima',
                 'division',
-                'not_carton_udara',
-                'not_paid_udara',
-                'not_taken_udara',
-                'not_carton_laut',
-                'not_paid_laut',
-                'not_taken_laut',
                 'month',
-                'data_udara_sudah',
-                'data_udara_belum',
-                'data_laut_sudah',
-                'data_laut_belum',
+                'unBilledOrders',
+                'unBilledCustomers' 
             )
         );
+    }
+   public function getOpnameSelisih()
+    {
+        $dateStart     = now()->subMonths(4)->startOfDay()->format('Y-m-d');
+        $dateEnd       = now()->endOfDay()->format('Y-m-d');
+        $batasLaut     = now()->subDays(70)->format('Y-m-d');
+        $batasUdara    = now()->subDays(30)->format('Y-m-d');
+        $batasKarton   = now()->subDays(30)->format('Y-m-d H:i:s'); // 1 bulan
+    
+        // Order belum diterima (belum status_id 7) dalam 4 bulan terakhir
+        $ordersBelumDiterima = Order::whereDoesntHave('statuses', function($q) {
+                $q->whereIn('status_id', [7]);
+            })
+            ->whereBetween('date', [$dateStart, $dateEnd])
+            ->with(['customer', 'statuses' => function($q) {
+                $q->where('status_id', [2,5])->orderBy('created_at', 'desc');
+            }])
+            ->get(['id', 'date', 'no_resi', 'customer_id', 'total_fee', 'transportation_type']);
+    
+        // Order yang sudah ada di opname dalam 4 bulan terakhir
+        $opnameOrderIds = \App\Models\OrderOpname::whereBetween('created_at', [$dateStart, $dateEnd])
+            ->pluck('order_id')
+            ->toArray();
+    
+        // Selisih: order belum diterima yang TIDAK ada di opname
+        $selisih = $ordersBelumDiterima->filter(function($order) use ($opnameOrderIds, $batasLaut, $batasUdara, $batasKarton) {
+            
+            // Jika sudah ada di opname, skip
+            if (in_array($order->id, $opnameOrderIds)) {
+                return false;
+            }
+    
+            // Jika laut dan tanggal order lebih dari 70 hari lalu, skip
+            if ($order->transportation_type == 2 && $order->date < $batasLaut) {
+                return false;
+            }
+    
+            // Jika udara dan tanggal order lebih dari 30 hari lalu, skip
+            if ($order->transportation_type == 1 && $order->date < $batasUdara) {
+                return false;
+            }
+    
+            // Cek status_id 2 (pengemasan karton) terakhir
+            // Jika ada dan baru diinsert dalam 1 bulan terakhir, skip
+            $lastKarton = $order->statuses->where('status_id', 2)->first(); // sudah di-sort desc
+            if ($lastKarton && $lastKarton->pivot->created_at >= $batasKarton) {
+                return false;
+            }
+    
+            return true;
+    
+        })->values();
+    
+        return response()->json([
+            'total' => $selisih->count(),
+             'fee'   => $selisih->filter(function($o) {
+                    return !$o->statuses->contains('status_id', 5);
+                })->sum('total_fee'),
+            'data'  => $selisih->map(function($o) {
+                return [
+                    'id'                  => $o->id,
+                    'date'                => $o->date,
+                    'no_resi'             => $o->no_resi,
+                    'customer_name'       => $o->customer->name ?? '-',
+                    'total_fee'           => $o->total_fee,
+                    'transportation_type' => $o->transportation_type == 1 ? 'Udara' : 'Laut',
+                ];
+            }),
+        ]);
     }
 
     /**
@@ -840,98 +812,86 @@ class PagesController extends Controller
 
         $datas = [];
 
-        foreach ($operators as $operator) {
-
-            $data = $this->getChartOperatorDetail($date, $operator);
-
-            array_push($datas, $data);
-        }
+       
+         foreach ($operators as $operator) {
+                $data = $this->getChartOperatorDetail($date, $operator);
+        
+                if (!is_null($data)) {
+                    $datas[] = $data;
+                }
+            }
 
         return response()->json(['success' => true, 'data' => $datas]);
     }
 
 
-    /**
-     * 
-     */
-    public function getChartOperatorDetail($date, $user)
-    {
-        $data_total = [];
-        $data_done = [];
-        $data_notdone = [];
-        $dates = [];
+    
+    public function getChartOperatorDetail($startDate, $user)
+{
+    $data_total = [];
+    $data_done = [];
+    $data_notdone = [];
+    $dates = [];
 
-        for ($day = 0; $day < 7; $day++) {
+    $hasData = false;
 
-            $date_loop = date('Y-m-d', strtotime('+' . $day . ' day', strtotime($date)));
+    // Ambil data selama 7 hari sekali query
+    $orders = Order::whereBetween('date', [
+        $startDate,
+        date('Y-m-d', strtotime($startDate . ' +6 days'))
+    ])
+    ->where('user_id', $user->id)
+    ->get()
+    ->groupBy('date');
 
-            // total
-            $order_total_count = Order::where('date', $date_loop)
-                ->where('user_id', $user->id);
+    $orderStatuses = Orderstatus::whereBetween('date', [
+        $startDate,
+        date('Y-m-d', strtotime($startDate . ' +6 days'))
+    ])
+    ->where('user_id', $user->id)
+    ->whereIn('status_id', [7])
+    ->get()
+    ->groupBy('date');
 
-            array_push($data_total, $order_total_count->count());
+    for ($day = 0; $day < 7; $day++) {
+    $date_loop = date('Y-m-d', strtotime("+{$day} days", strtotime($startDate)));
 
-              if (Auth::user()->role == 3 && Auth::user()->role == 5) :
-                if (Auth::user()->subdivision_id > 1) :
-                    // done
-                    $order_done_count = Orderstatus::where('date', $date_loop)
-                        ->whereIn('status_id', [7])->where('user_id', $user->id);
+    $total = isset($orders[$date_loop]) ? $orders[$date_loop]->count() : 0;
+    $done = isset($orderStatuses[$date_loop]) ? $orderStatuses[$date_loop]->count() : 0;
+    $notdone = $total - $done;
 
-                    array_push($data_done, $order_done_count->count());
-
-                else :
-                    //  done
-                    $order_done_count = Order::where('date', $date_loop)
-                        ->whereIn('id', function ($query) {
-                            $query->select('order_id')->from('order_status')->whereIn('status_id', [7]);
-                        })->where('user_id', $user->id);
-
-                    array_push($data_done, $order_done_count->count());
-                    // not done
-                    $order_notdone_count = Order::where('date', $date_loop)
-                        ->whereNotIn('id', function ($query) {
-                            $query->select('order_id')->from('order_status')->whereIn('status_id', [7]);
-                        })->where('user_id', $user->id);
-
-                    array_push($data_notdone, $order_notdone_count->count());
-                endif;
-            else :
-                //done
-                $order_done_count = Orderstatus::where('date', $date_loop)
-                    ->whereIn('status_id', [7])->where('user_id', $user->id);
-
-                array_push($data_done, $order_done_count->count());
-
-                // not done
-                $order_notdone_count = Order::where('date', $date_loop)
-                    ->whereNotIn('id', function ($query) {
-                        $query->select('order_id')->from('order_status')->whereIn('status_id', [7]);
-                    })->where('user_id', $user->id);
-
-                array_push($data_notdone, $order_notdone_count->count());
-
-            endif;
-
-
-            // dates
-            array_push($dates, substr($date_loop, 5, 5));
-        }
-
-        $data = [
-            'data_total'    => $data_total,
-            'data_done'     => $data_done,
-            'data_notdone'  => $data_notdone,
-            'dates'         => $dates,
-            'id'            => $user->id,
-            'name'          => $user->name
-        ];
-
-
-        return $data;
+    if ($total > 0) {
+        $hasData = true;
     }
+
+    $data_total[] = $total;
+    $data_done[] = $done;
+    $data_notdone[] = max($notdone, 0);
+    $dates[] = substr($date_loop, 5, 5);
+}
+    return $hasData ? [
+        'data_total' => $data_total,
+        'data_done' => $data_done,
+        'data_notdone' => $data_notdone,
+        'dates' => $dates,
+        'id' => $user->id,
+        'name' => $user->name,
+    ] : null;
+}
     public function deleted()
     {
         $data = OrderDeleted::with(['user','customer'])->get();
         return view('pages.deleted.index',['data'=>$data]);
+    }
+    public function getSaldo(Request $request){
+        $year = $request->input('year');
+        $month = $request->input('month');
+        $data = [
+            'saldo_udara_pending'=>0,
+            'saldo_udara_success'=>0,
+            'saldo_laut_pending'=>0,
+            'saldo_laut_success'=>0,
+            ];
+        return response()->json(['success'=> true , 'data'=>$data]);
     }
 }

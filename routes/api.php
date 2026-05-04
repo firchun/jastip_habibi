@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ImageUploadController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,3 +23,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 Route::middleware('auth:api')->group( function () {
 
 });
+
+// Image Upload Manager API
+Route::get('/pending-images', [ImageUploadController::class, 'pendingImages']);
+Route::post('/upload-to-google', [ImageUploadController::class, 'uploadToGoogle']);

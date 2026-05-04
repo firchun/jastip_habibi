@@ -40,6 +40,8 @@ class Order extends Model
         'is_send_bill',
         'info'
     ];
+    
+    // protected $guarded = [];
 
     /**
      * 

@@ -1,0 +1,256 @@
+[21-Jan-2025 08:13:02 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Database\Migrations\Migration' not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[21-Jan-2025 08:13:31 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Database\Migrations\Migration' not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[02-Jun-2025 08:36:25 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Database\Migrations\Migration' not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[02-Jun-2025 08:37:09 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class 'Illuminate\Database\Migrations\Migration' not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php on line 7
+[30-Jan-2026 14:50:29 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php on line 7
+[30-Jan-2026 14:50:44 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php on line 7
+[01-Feb-2026 07:54:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php on line 7
+[01-Feb-2026 07:54:15 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_01_01_132057_create_subdivisions_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_000000_create_users_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2014_10_12_100000_create_password_resets_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2019_08_19_000000_create_failed_jobs_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132145_create_transportations_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132223_create_customers_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132242_create_orders_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_05_01_132256_create_cartons_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2021_08_05_132251_create_cache_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2023_07_02_184517_create_jobs_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2024_07_11_154159_create_order_deleteds_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_06_203428_create_order_opname_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_01_08_055332_add_column_to_order_opname_table.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_06_01_104839_create_table_ratings.php on line 7
+[01-Feb-2026 07:54:27 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/database/migrations/2025_07_10_051145_create_input_awal_table.php on line 7

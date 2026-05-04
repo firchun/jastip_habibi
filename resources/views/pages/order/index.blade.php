@@ -1090,13 +1090,14 @@
 
                             <label>Tanggal Timbang<span class="text-danger">*</span></label>
 
-                            {!! Form::text('date', null, [
+                            {!! Form::text('date', old('date', date('Y-m-d')), [
 
                                 'class' => 'form-control',
 
                                 'placeholder' => 'Date',
 
                                 'id' => 'txt_date',
+                                'min' => date('Y-m-d'),
 
                                 'data-date-format' => 'yyyy-mm-dd',
 
@@ -1222,7 +1223,7 @@
 
 
 
-
+        
 
     <script>
 
@@ -3450,6 +3451,8 @@
             $('#file_foto1').val('');
 
             $('#file_foto2').val('');
+             $('#input_foto1').val('');
+              $('#input_foto2').val('');
 
 
 

@@ -10,7 +10,7 @@
         {{-- Meta Data --}}
         <meta name="description" content="@yield('page_description', $page_description ?? '')"/>
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         {{-- Favicon --}}
         <!-- <link rel="shortcut icon" href="{{ asset('media/logos/favicon.ico') }}" /> -->
         <link rel="shortcut icon" href="{{ asset('img/crop-logo.png') }}" /> 
@@ -118,7 +118,7 @@
 
         @include('layout.base._layout')
 
-        <script>var HOST_URL = "{{ route('quick-search') }}";</script>
+        <!--<script>var HOST_URL = "{{ route('quick-search') }}";</script>-->
 
         {{-- Global Config (global config for global JS scripts) --}}
         <script>

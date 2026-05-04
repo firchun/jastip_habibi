@@ -1,0 +1,16 @@
+[30-Jan-2026 14:50:28 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php on line 7
+[30-Jan-2026 14:50:35 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php on line 7
+[01-Feb-2026 07:54:14 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php on line 7
+[01-Feb-2026 07:54:19 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Http\Kernel" not found in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/jasa6779/public_html/new.jastiphabibi.id/app/Http/Kernel.php on line 7
