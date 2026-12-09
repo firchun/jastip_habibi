@@ -1,174 +1,212 @@
-
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" {{ Metronic::printAttrs('html') }} {{ Metronic::printClasses('html') }}>
-    <head>
-        <meta charset="utf-8"/>
-		{{-- Title Section --}}
-        <title>{{ config('app.name') }} @yield('title', $page_title ?? '')</title>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 
-        {{-- Meta Data --}}
-        <meta name="description" content="@yield('page_description', $page_description ?? '')"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+<head>
+  <title>Login - Jastip Habibi</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="{{ asset('img/crop-logo.png') }}" type="image/png" />
+  <meta name="description" content="Masuk ke dashboard operasional Jastip Habibi - Pengiriman Termurah se-Papua." />
 
-        {{-- Favicon --}}
-        <!-- <link rel="shortcut icon" href="{{ asset('media/logos/favicon.ico') }}" /> -->
-		<link rel="shortcut icon" href="{{ asset('img/crop-logo.png') }}" /> 
+  <!-- Tailwind CSS v4, Fonts, AlpineJS, FontAwesome -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-		{{-- Fonts --}}
-        {{ Metronic::getGoogleFontsInclude() }}
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FDF9F4;
+      color: #1A1A1A;
+    }
 
-        {{-- Global Theme Styles (used by all pages) --}}
-        @foreach(config('layout.resources.css') as $style)
-            <link href="{{ config('layout.self.rtl') ? asset(Metronic::rtlCssPath($style)) : asset($style) }}" rel="stylesheet" type="text/css"/>
-        @endforeach
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
 
-        {{-- Layout Themes (used by all pages) --}}
-        @foreach (Metronic::initThemes() as $theme)
-            <link href="{{ config('layout.self.rtl') ? asset(Metronic::rtlCssPath($theme)) : asset($theme) }}" rel="stylesheet" type="text/css"/>
-        @endforeach
+    .page-surface {
+      background: radial-gradient(circle at 18% 22%, rgba(251, 189, 128, 0.34) 0%, rgba(253, 232, 206, 0.18) 38%, rgba(253, 249, 244, 0) 68%),
+        radial-gradient(circle at 86% 80%, rgba(235, 116, 36, 0.12) 0%, rgba(253, 249, 244, 0) 55%),
+        #FDF9F4;
+    }
 
-        {{-- Includable CSS --}}
-        @yield('styles')
-	</head>
-	<!--end::Head-->
-	<!--begin::Body-->
-	<body id="kt_body" class="header-fixed header-mobile-fixed subheader-enabled subheader-fixed aside-enabled aside-fixed aside-minimize-hoverable page-loading">
-		<!--begin::Main-->
-		<div class="d-flex flex-column flex-root">
-			<!--begin::Login-->
-			<div class="login login-1 login-signin-on d-flex flex-column flex-lg-row flex-column-fluid bg-white" id="kt_login">
-				<!--begin::Aside-->
-				<div class="login-aside d-flex flex-column flex-row-auto" style="background-color: #fff; border-right:1px solid #efefef;">
-					<!--begin::Aside Top-->
-					<div class="d-flex flex-column-auto flex-column pt-lg-40 pt-15">
-						<!--begin::Aside header-->
-						<a href="{{url('/')}}" class="text-center mb-10" style="margin:0 20px;">
-							<img src="{{ asset('img/habibiotravel.jpeg') }}" class="max-h-70px" alt="" />
-						</a>
-						<!--end::Aside header-->
-						<!--begin::Aside title-->
-						<!--
-						<h3 class="font-weight-bolder text-center font-size-h4 font-size-h1-lg" style="color: #986923;">HabibiTravel
-						<br />with great build tools</h3>
-						-->
-						<!--end::Aside title-->
-					</div>
-					<!--end::Aside Top-->
-					<!--begin::Aside Bottom-->
-					<div class="aside-img d-flex flex-row-fluid bgi-no-repeat bgi-position-y-bottom bgi-position-x-center" style="background-image: url(assets/media/svg/illustrations/login-visual-1.svg)"></div>
-					<!--end::Aside Bottom-->
-				</div>
-				<!--begin::Aside-->
-				<!--begin::Content-->
-				<div class="login-content flex-row-fluid d-flex flex-column justify-content-center position-relative overflow-hidden p-7 mx-auto">
-					<!--begin::Content body-->
-					<div class="d-flex flex-column-fluid flex-center">
-						<!--begin::Signin-->
-						<div class="login-form login-signin" style="min-width:300px;">
-                            <!--begin::Form-->
-                            <form method="POST" action="{{ route('login') }}" class="form" novalidate="novalidate" id="kt_login_signin_form">
-                            @csrf
-	
-								<!--begin::Title-->
-								<div class="pb-13 pt-lg-0 pt-5">
-									<h3 class="font-weight-bolder text-dark font-size-h4 font-size-h1-lg">Selamat Datang</h3>
-                                    
-								</div>
-								<!--begin::Title-->
-								<!--begin::Form group-->
-								<div class="form-group">
-									<label class="font-size-h6 font-weight-bolder text-dark">Email</label>
-									<input class="form-control form-control-solid h-auto py-6 px-6 rounded-lg" id="email" type="email" name="email" autocomplete="off" />
+    .brand-panel {
+      background: linear-gradient(145deg, #FDEBD6 0%, #FCD6AE 52%, #F6BC83 100%);
+    }
+  </style>
+</head>
 
-									@error('email')
-										<span class="invalid-feedback" role="alert">
-											<strong>{{ $message }}</strong>
-										</span>
-									@enderror
-									
-								</div>
-								<!--end::Form group-->
-								<!--begin::Form group-->
-								<div class="form-group">
-									<div class="d-flex justify-content-between mt-n5">
-                                        <label class="font-size-h6 font-weight-bolder text-dark pt-5">Password</label>
-                                        {{--
-                                        @if (Route::has('password.request'))
-                                        <a href="{{ route('password.request') }}" class="text-primary font-size-h6 font-weight-bolder text-hover-primary pt-5" id="kt_login_forgot">Forgot Password ?</a>
-                                        @endif
-										--}}
-									</div>
-									<input class="form-control form-control-solid h-auto py-6 px-6 rounded-lg" id="password" type="password" name="password" autocomplete="off" />
+<body class="min-h-screen page-surface antialiased selection:bg-[#EB7424] selection:text-white flex flex-col">
 
-									@error('password')
-										<span class="invalid-feedback" role="alert">
-											<strong>{{ $message }}</strong>
-										</span>
-									@enderror
-									
-								</div>
-								<!--end::Form group-->
-								<!--begin::Action-->
-								<div class="pb-lg-0 pb-5">
-                                    
-                                    <button type="submit" id="kt_login_signin_submit" class="btn btn-primary font-weight-bolder font-size-h6 px-8 py-4 my-3 mr-3">Sign In</button>
-                                    
-									<!--
-									<button type="button" class="btn btn-light-primary font-weight-bolder px-8 py-4 my-3 font-size-lg">
-									<span class="svg-icon svg-icon-md">
-										<!--begin::Svg Icon | path:assets/media/svg/social-icons/google.svg
-										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-											<path d="M19.9895 10.1871C19.9895 9.36767 19.9214 8.76973 19.7742 8.14966H10.1992V11.848H15.8195C15.7062 12.7671 15.0943 14.1512 13.7346 15.0813L13.7155 15.2051L16.7429 17.4969L16.9527 17.5174C18.879 15.7789 19.9895 13.221 19.9895 10.1871Z" fill="#4285F4" />
-											<path d="M10.1993 19.9313C12.9527 19.9313 15.2643 19.0454 16.9527 17.5174L13.7346 15.0813C12.8734 15.6682 11.7176 16.0779 10.1993 16.0779C7.50243 16.0779 5.21352 14.3395 4.39759 11.9366L4.27799 11.9466L1.13003 14.3273L1.08887 14.4391C2.76588 17.6945 6.21061 19.9313 10.1993 19.9313Z" fill="#34A853" />
-											<path d="M4.39748 11.9366C4.18219 11.3166 4.05759 10.6521 4.05759 9.96565C4.05759 9.27909 4.18219 8.61473 4.38615 7.99466L4.38045 7.8626L1.19304 5.44366L1.08875 5.49214C0.397576 6.84305 0.000976562 8.36008 0.000976562 9.96565C0.000976562 11.5712 0.397576 13.0882 1.08875 14.4391L4.39748 11.9366Z" fill="#FBBC05" />
-											<path d="M10.1993 3.85336C12.1142 3.85336 13.406 4.66168 14.1425 5.33717L17.0207 2.59107C15.253 0.985496 12.9527 0 10.1993 0C6.2106 0 2.76588 2.23672 1.08887 5.49214L4.38626 7.99466C5.21352 5.59183 7.50242 3.85336 10.1993 3.85336Z" fill="#EB4335" />
-										</svg>
-										<!--end::Svg Icon
-                                    </span>Sign in with Google</button>
-                                    -->
+  <!-- Minimal Header -->
+  <header class="w-full py-5 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <a href="{{ url('/') }}" class="flex items-center gap-2.5 shrink-0">
+        <img src="{{ asset('img/logo-jastip.png') }}" alt="Jastip Habibi" class="h-9 sm:h-10 w-auto object-contain">
+      </a>
 
-								</div>
-                                <!--end::Action-->
-                                
-							</form>
-							<!--end::Form-->
-						</div>
-						<!--end::Signin-->
-						
-					</div>
-					<!--end::Content body-->
-					<!--begin::Content footer-->
-					<div class="d-flex justify-content-lg-start justify-content-center align-items-end py-7 py-lg-0">
-						<div class="text-dark-50 font-size-lg font-weight-bolder mr-10">
-							<span class="mr-1">@2020 Powered By</span>
-							<a href="http://keenthemes.com/metronic" target="_blank" class="text-dark-75 text-hover-primary">HABIBI Travel</a>
-						</div>
-						<!-- <a href="#" class="text-primary font-weight-bolder font-size-lg">Terms</a>
-						<a href="#" class="text-primary ml-5 font-weight-bolder font-size-lg">Plans</a>
-						<a href="#" class="text-primary ml-5 font-weight-bolder font-size-lg">Contact Us</a> -->
-					</div>
-					<!--end::Content footer-->
-				</div>
-				<!--end::Content-->
-			</div>
-			<!--end::Login-->
-		</div>
-        <!--end::Main-->
-        	<script>var HOST_URL = "{{ route('quick-search') }}";</script>
+      <div class="flex items-center gap-2.5">
+        <a href="{{ url('/') }}#resi"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white border border-[#EDE2D4] text-xs font-semibold text-[#57524D] hover:text-[#EB7424] transition-colors">
+          <i class="fas fa-search text-[11px] text-[#EB7424]"></i> Cek Resi
+        </a>
+        <a href="{{ url('/') }}"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-[#EB7424] border border-[#EDE2D4] hover:border-[#EB7424] text-xs font-bold text-[#1A1A1A] hover:text-white transition-all">
+          <i class="fas fa-arrow-left text-[11px]"></i> Beranda
+        </a>
+      </div>
+    </div>
+  </header>
 
-        {{-- Global Config (global config for global JS scripts) --}}
-        <script>
-            var KTAppSettings = {!! json_encode(config('layout.js'), JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES) !!};
-        </script>
+  <!-- Main Centered Split Login Card -->
+  <main class="flex-1 flex items-center justify-center px-5 sm:px-8 py-6 sm:py-10">
+    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-[0_24px_60px_-24px_rgba(120,65,20,0.18)] border border-[#EFE5D8] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-        {{-- Global Theme JS Bundle (used by all pages)  --}}
-        @foreach(config('layout.resources.js') as $script)
-            <script src="{{ asset($script) }}" type="text/javascript"></script>
-        @endforeach
+      <!-- Left Brand Showcase Panel (Desktop) -->
+      <div class="hidden lg:flex lg:col-span-5 brand-panel p-10 flex-col justify-between relative overflow-hidden">
+        <!-- Subtle decorative shapes -->
+        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/25 pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-16 w-60 h-60 rounded-full bg-[#EB7424]/15 pointer-events-none"></div>
 
-        {{-- Includable JS --}}
-        @yield('scripts')
+        <div class="relative z-10 space-y-3">
+        
+          <h2 class="text-2xl xl:text-3xl font-extrabold text-[#1A1A1A] leading-tight">
+            Kelola Pengiriman<br>Jakarta – Merauke<br>Lebih Mudah.
+          </h2>
+          <p class="font-handwriting text-2xl text-[#5C3A1E] -rotate-2 pt-1">
+            Tanpa pembulatan, tanpa drama!
+          </p>
+        </div>
 
-	</body>
-	<!--end::Body-->
+        <!-- Illustration -->
+        <div class="relative z-10 my-6 flex items-center justify-center">
+          <div class="w-56 h-56 rounded-full bg-white/45 flex items-center justify-center p-4">
+            <img src="{{ asset('img/pengiriman.png') }}" alt="Ilustrasi Pengiriman Jastip Habibi"
+              class="w-48 h-auto object-contain drop-shadow-[0_14px_20px_rgba(120,65,20,0.18)]">
+          </div>
+        </div>
+
+        <!-- Mini Feature List -->
+        <div class="relative z-10 space-y-2.5 text-xs font-semibold text-[#4B3A2A]">
+          <div class="flex items-center gap-2.5 bg-white/60 backdrop-blur px-3.5 py-2 rounded-xl">
+            <i class="fas fa-scale-balanced text-[#EB7424]"></i>
+            <span>Perhitungan berat aktual per gram</span>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/60 backdrop-blur px-3.5 py-2 rounded-xl">
+            <i class="fas fa-route text-[#EB7424]"></i>
+            <span>Monitoring resi &amp; status paket real-time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+        <div class="w-full max-w-md mx-auto">
+          <!-- Heading -->
+          <div class="mb-7">
+            <div class="w-8 h-[3px] bg-[#EB7424] rounded-full mb-3"></div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] tracking-tight">Selamat Datang</h1>
+            <p class="text-sm text-[#6B6661] mt-1.5">
+              Masuk ke akun Anda untuk mengakses dashboard Jastip Habibi.
+            </p>
+          </div>
+
+          <!-- Session Error / Status Alert -->
+          @if (session('error'))
+            <div class="mb-5 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700 flex items-center gap-2.5">
+              <i class="fas fa-circle-exclamation shrink-0"></i>
+              <span>{{ session('error') }}</span>
+            </div>
+          @endif
+
+          @if (session('status'))
+            <div class="mb-5 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-700 flex items-center gap-2.5">
+              <i class="fas fa-circle-check shrink-0"></i>
+              <span>{{ session('status') }}</span>
+            </div>
+          @endif
+
+          <!-- Login Form -->
+          <form method="POST" action="{{ route('login') }}" id="kt_login_signin_form" class="space-y-5" x-data="{ showPass: false }">
+            @csrf
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-xs font-bold uppercase tracking-wider text-[#57524D] mb-2">
+                Email
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9C948C]">
+                  <i class="fas fa-envelope text-sm"></i>
+                </span>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"
+                  placeholder="nama@email.com"
+                  class="w-full bg-[#FAF5EE] focus:bg-white border {{ $errors->has('email') ? 'border-red-400' : 'border-[#E7DBCC]' }} rounded-2xl pl-11 pr-4 py-3.5 text-sm font-medium text-[#1A1A1A] placeholder-[#A8A098] focus:outline-none focus:border-[#EB7424] focus:ring-4 focus:ring-[#EB7424]/15 transition-all" />
+              </div>
+              @error('email')
+                <p class="mt-1.5 text-xs font-semibold text-red-600 flex items-center gap-1.5" role="alert">
+                  <i class="fas fa-circle-exclamation text-[11px]"></i> {{ $message }}
+                </p>
+              @enderror
+            </div>
+
+            <!-- Password -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#57524D]">
+                  Password
+                </label>
+              </div>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9C948C]">
+                  <i class="fas fa-lock text-sm"></i>
+                </span>
+                <input id="password" :type="showPass ? 'text' : 'password'" name="password" required autocomplete="current-password"
+                  placeholder="Masukkan password Anda"
+                  class="w-full bg-[#FAF5EE] focus:bg-white border {{ $errors->has('password') ? 'border-red-400' : 'border-[#E7DBCC]' }} rounded-2xl pl-11 pr-12 py-3.5 text-sm font-medium text-[#1A1A1A] placeholder-[#A8A098] focus:outline-none focus:border-[#EB7424] focus:ring-4 focus:ring-[#EB7424]/15 transition-all" />
+                <button type="button" @click="showPass = !showPass" aria-label="Tampilkan atau sembunyikan password"
+                  class="absolute right-3.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-[#8C837A] hover:text-[#EB7424] flex items-center justify-center transition-colors cursor-pointer">
+                  <i class="fas text-sm" :class="showPass ? 'fa-eye-slash' : 'fa-eye'"></i>
+                </button>
+              </div>
+              @error('password')
+                <p class="mt-1.5 text-xs font-semibold text-red-600 flex items-center gap-1.5" role="alert">
+                  <i class="fas fa-circle-exclamation text-[11px]"></i> {{ $message }}
+                </p>
+              @enderror
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between pt-0.5">
+              <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-[#57524D] cursor-pointer select-none">
+                <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}
+                  class="w-4 h-4 rounded accent-[#EB7424] border-[#D6CBC0]">
+                <span>Ingat saya di perangkat ini</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="kt_login_signin_submit"
+              class="w-full py-3.5 px-6 rounded-full bg-[#EB7424] hover:bg-[#D46216] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span>Sign In</span>
+              <i class="fas fa-arrow-right text-xs"></i>
+            </button>
+          </form>
+
+          <!-- Help / Footer Note -->
+          <div class="mt-8 pt-6 border-t border-[#F2E9DD] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8C837A]">
+            <span>&copy; 2020-{{ date('Y') }} Jastip Habibi</span>
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+
 </html>
