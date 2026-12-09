@@ -45,6 +45,7 @@ Route::resource('resi', 'ResiController');
 //tutorial
 Route::get('tutor', [App\Http\Controllers\ResiController::class, 'tutor']);
 Route::get('paket/{resi}', [App\Http\Controllers\ResiController::class, 'paket']);
+Route::get('paket-new/{resi}', [App\Http\Controllers\ResiController::class, 'paketNew']);
 Route::get('paket-lama/{resi}', [App\Http\Controllers\ResiController::class, 'paketLama']);
 Route::get('customer-order/{id_customer}', [App\Http\Controllers\ResiController::class, 'getCustomerOrder']);
 
