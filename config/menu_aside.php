@@ -61,6 +61,13 @@ return [
             'page' => 'fee',
             'visible' => 'preview',
         ],
+        [
+            'title' => 'Promo &nbsp;<span class="text-danger"> New</span>',
+            'root' => true,
+            'icon' => 'media/svg/icons/Shopping/Sale1.svg',
+            'page' => 'promo',
+            'visible' => 'preview',
+        ],
 
         // pont
 
@@ -486,6 +493,13 @@ return [
             'root' => true,
             'icon' => 'media/svg/icons/General/Smile.svg',
             'page' => 'customer',
+            'visible' => 'preview',
+        ],
+        [
+            'title' => 'Promo &nbsp;<span class="text-danger"> New</span>',
+            'root' => true,
+            'icon' => 'media/svg/icons/Shopping/Sale1.svg',
+            'page' => 'promo',
             'visible' => 'preview',
         ],
         // pont

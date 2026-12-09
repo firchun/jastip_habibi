@@ -117,7 +117,13 @@
 
                     <tr><td>- {{ $fee->name }}</td><td>{{ number_format($fee->pivot->fee) }}</td></tr>
                 @endforeach
-                
+
+                @if (($order->discount_amount ?? 0) > 0)
+                    <tr>
+                        <td>Diskon Promo (Hemat {{ rtrim(rtrim(number_format($order->discount_percent ?? 0, 1, ',', '.'), '0'), ',') }}%)</td>
+                        <td>-{{ number_format($order->discount_amount, 0) }}</td>
+                    </tr>
+                @endif
 
                 <tr><td>Total Harga</td><td>Rp <strong>{{ number_format($order->total_fee,0) }}</strong></td></tr>
                 <tr><td colspan="2"><small style="font-size:8px; text-align:center;">Deskripsi:<br></small>{{ $order->description }}</td></tr>"

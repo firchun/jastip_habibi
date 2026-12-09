@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\QueryController;
 use App\Models\Rating;
+use App\Models\Promo;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -60,7 +61,8 @@ Route::get('order/export-by-date/{date}/{type}/{transportation_type}/{subdivisio
 
 Route::get('/', function () {
     $ratings = Rating::latest()->get();
-    return view('welcome', compact('ratings'));
+    $promos = Promo::active()->publicVisible()->orderBy('min_weight', 'asc')->get();
+    return view('welcome', compact('ratings', 'promos'));
 });
 
 Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.role:1,2,3,5']], function () {
@@ -169,6 +171,15 @@ Route::get('order/cleanup-order', [App\Http\Controllers\OrderController::class, 
     Route::resource('customer', 'CustomerController');
 
     Route::resource('fee', 'FeeController');
+
+    /**
+     * Promo (Khusus Administrator role 1 & Admin Cabang role 3)
+     */
+    Route::group(['middleware' => ['check.role:1,3']], function () {
+        Route::get('promo/active-api', [App\Http\Controllers\PromoController::class, 'activeApi'])->name('promo.active-api');
+        Route::post('promo/{id}/toggle', [App\Http\Controllers\PromoController::class, 'toggleStatus'])->name('promo.toggle');
+        Route::resource('promo', 'PromoController')->only(['index', 'store', 'update', 'destroy']);
+    });
 
     
     Route::get('report/carton/{date}/{transportation_type}/{carton_type}/{subdivision_id}', [App\Http\Controllers\ReportController::class, 'carton']);

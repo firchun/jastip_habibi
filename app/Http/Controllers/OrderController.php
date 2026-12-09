@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\Transportation;
 use App\Models\Fee;
 use App\Models\Carton;
+use App\Models\Promo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
@@ -636,11 +637,26 @@ class OrderController extends Controller
     
                 $orderData['no_resi']  = 'HBB' . $milliseconds;
                 $orderData['user_id']  = \Auth::user()->id;
-    
+
+                // =====================
+                // VALIDASI & HITUNG PROMO (KHUSUS ADMIN ROLE 1 & 3)
+                // =====================
+                $promoResult = $this->resolveOrderPromo($request);
+                $orderData['promo_id']         = $promoResult['promo_id'];
+                $orderData['discount_amount']  = $promoResult['discount_amount'];
+                $orderData['discount_percent'] = $promoResult['discount_percent'];
+                if ($promoResult['promo_id']) {
+                    $orderData['total_fee'] = $promoResult['total_fee'];
+                }
+
                 $order = Order::create($orderData);
-    
+
                 if (!$order) {
                     throw new \Exception('Gagal membuat order!');
+                }
+
+                if ($promoResult['promo_id']) {
+                    Promo::where('id', $promoResult['promo_id'])->increment('used_count');
                 }
     
                 // =====================
@@ -749,6 +765,94 @@ class OrderController extends Controller
         return response()->json(['success' => true, 'message' => '', 'data' => $data]);
     }
 
+    private function resolveOrderPromo(Request $request, ?Order $existingOrder = null): array
+    {
+        $postalFee = (int) $request->input('postal_fee', 0);
+        $otherFeeSum = 0;
+        if ($request->has('fee') && is_array($request->input('fee'))) {
+            foreach ($request->input('fee') as $f) {
+                $otherFeeSum += (int) $f;
+            }
+        }
+
+        $promoId = $request->input('promo_id');
+        if (empty($promoId)) {
+            return [
+                'promo_id' => null,
+                'discount_amount' => 0,
+                'discount_percent' => 0,
+                'total_fee' => max(0, $postalFee + $otherFeeSum),
+            ];
+        }
+
+        // Promo hanya boleh diterapkan oleh Administrator (1) atau Admin Cabang (3)
+        if (!in_array((int) \Auth::user()->role, [1, 3], true)) {
+            return [
+                'promo_id' => null,
+                'discount_amount' => 0,
+                'discount_percent' => 0,
+                'total_fee' => max(0, $postalFee + $otherFeeSum),
+            ];
+        }
+
+        $promo = Promo::find($promoId);
+        if (!$promo) {
+            throw new \Exception('Promo tidak ditemukan.');
+        }
+
+        $weightMode = (int) $request->input('weight', 1);
+        $effectiveWeight = $weightMode === 2
+            ? (float) $request->input('weight_volume', 0)
+            : (float) $request->input('weight_item', 0);
+
+        $transportType = $request->filled('transportation_type')
+            ? (int) $request->input('transportation_type')
+            : null;
+
+        $isSamePromoOnEdit = $existingOrder && (int) $existingOrder->promo_id === (int) $promo->id;
+
+        if (!$isSamePromoOnEdit && !$promo->isCurrentlyActive()) {
+            throw new \Exception('Promo sudah tidak aktif, melewati masa berlaku, atau kuota habis.');
+        }
+
+        if ($effectiveWeight < (float) $promo->min_weight) {
+            throw new \Exception('Berat paket (' . $effectiveWeight . ' Kg) belum memenuhi minimal berat promo (' . $promo->min_weight . ' Kg).');
+        }
+
+        if (!is_null($promo->max_weight) && $effectiveWeight > (float) $promo->max_weight) {
+            throw new \Exception('Berat paket (' . $effectiveWeight . ' Kg) melebihi batas maksimal berat promo (' . $promo->max_weight . ' Kg).');
+        }
+
+        if (!is_null($promo->transportation_type) && !is_null($transportType) && (int) $promo->transportation_type !== $transportType) {
+            throw new \Exception('Promo tidak berlaku untuk jalur transportasi yang dipilih.');
+        }
+
+        $calc = $promo->calculateDiscount($postalFee, $effectiveWeight, $transportType);
+        // Jika edit promo yang sama namun kuota sudah penuh, tetap hitung tanpa cek isCurrentlyActive
+        if ($isSamePromoOnEdit && $calc['discount_amount'] === 0 && $postalFee > 0) {
+            if ($promo->discount_type === 'percent') {
+                $raw = (int) round($postalFee * ($promo->discount_value / 100));
+                if (!is_null($promo->max_discount) && $promo->max_discount > 0) {
+                    $raw = min($raw, $promo->max_discount);
+                }
+                $amount = min($raw, $postalFee);
+            } else {
+                $amount = min((int) $promo->discount_value, $postalFee);
+            }
+            $calc = [
+                'discount_amount' => max(0, $amount),
+                'discount_percent' => round(($amount / $postalFee) * 100, 1),
+            ];
+        }
+
+        return [
+            'promo_id' => $promo->id,
+            'discount_amount' => $calc['discount_amount'],
+            'discount_percent' => $calc['discount_percent'],
+            'total_fee' => max(0, ($postalFee + $otherFeeSum) - $calc['discount_amount']),
+        ];
+    }
+
     public function updateApi(Request $request, $id)
     {
         //
@@ -760,9 +864,31 @@ class OrderController extends Controller
         DB::beginTransaction();
 
         try {
+            $existingOrder = Order::findOrFail($id);
+            $oldPromoId = $existingOrder->promo_id;
 
+            if (in_array((int) \Auth::user()->role, [1, 3], true) && $request->has('promo_id')) {
+                $promoResult = $this->resolveOrderPromo($request, $existingOrder);
+                $data['promo_id'] = $promoResult['promo_id'];
+                $data['discount_amount'] = $promoResult['discount_amount'];
+                $data['discount_percent'] = $promoResult['discount_percent'];
+                if ($promoResult['promo_id'] || $oldPromoId) {
+                    $data['total_fee'] = $promoResult['total_fee'];
+                }
+            } else {
+                unset($data['promo_id'], $data['discount_amount'], $data['discount_percent']);
+            }
 
-            $update = Order::find($id)->update($data);
+            $update = $existingOrder->update($data);
+
+            if (isset($promoResult) && (int) $oldPromoId !== (int) $promoResult['promo_id']) {
+                if ($oldPromoId) {
+                    Promo::where('id', $oldPromoId)->where('used_count', '>', 0)->decrement('used_count');
+                }
+                if ($promoResult['promo_id']) {
+                    Promo::where('id', $promoResult['promo_id'])->increment('used_count');
+                }
+            }
 
 
 
@@ -813,6 +939,7 @@ class OrderController extends Controller
             ->with('customer')
             ->with('statuses')
             ->with('orderFees')
+            ->with('promo')
             ->where('id', $id)
             ->first();
 
@@ -820,7 +947,7 @@ class OrderController extends Controller
     }
   public function getByIdApi2($id)
     {
-        $order = Order::with('subdivision', 'customer', 'statuses', 'orderFees', 'orderFotos')->where('id', $id)->first();
+        $order = Order::with('subdivision', 'customer', 'statuses', 'orderFees', 'orderFotos', 'promo')->where('id', $id)->first();
     
         if ($order) {
             $statuses = $order->statuses;
@@ -846,6 +973,7 @@ class OrderController extends Controller
             ->with('statuses')
             ->with('orderFees')
             ->with('orderCartons')
+            ->with('promo')
             ->where('no_resi', $id)
             ->first();
         $qr = base64_encode(QrCode::format('svg')->size(80)->errorCorrection('H')->generate($order->no_resi));

@@ -32,6 +32,9 @@ class Order extends Model
         'other_fee',
 
         'total_fee',
+        'promo_id',
+        'discount_amount',
+        'discount_percent',
         // 'unit',
 
         'date',
@@ -88,6 +91,11 @@ class Order extends Model
    public function orderFotos()
     {
         return $this->hasMany(OrderFoto::class, 'order_id', 'id');
+    }
+
+    public function promo()
+    {
+        return $this->belongsTo(Promo::class, 'promo_id');
     }
 
 }

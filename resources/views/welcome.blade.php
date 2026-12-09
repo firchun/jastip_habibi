@@ -93,6 +93,11 @@
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#57524D]">
         <a href="#home" class="relative text-[#1A1A1A] font-semibold after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-[#EB7424] after:rounded-full">Beranda</a>
         <a href="#services" class="hover:text-[#EB7424] transition-colors">Layanan</a>
+        @if(isset($promos) && $promos->count() > 0)
+          <a href="#promo" class="hover:text-[#EB7424] transition-colors inline-flex items-center gap-1.5">
+            Promo <span class="px-1.5 py-0.5 rounded-full bg-[#FDEBD6] text-[#EB7424] text-[10px] font-extrabold">{{ $promos->count() }}</span>
+          </a>
+        @endif
         <a href="#pricing" class="hover:text-[#EB7424] transition-colors">Harga</a>
         <a href="#panduan" class="hover:text-[#EB7424] transition-colors">Cara Kirim</a>
         <a href="#resi" class="hover:text-[#EB7424] transition-colors">Cek Resi</a>
@@ -135,6 +140,9 @@
     <div x-show="open" x-cloak x-transition class="lg:hidden bg-[#FDF9F4] border-t border-[#EFE5D8] px-5 py-4 space-y-2 shadow-lg">
       <a @click="open = false" href="#home" class="block py-2 text-sm font-semibold text-[#EB7424]">Beranda</a>
       <a @click="open = false" href="#services" class="block py-2 text-sm font-medium text-[#44403C] hover:text-[#EB7424]">Layanan</a>
+      @if(isset($promos) && $promos->count() > 0)
+        <a @click="open = false" href="#promo" class="block py-2 text-sm font-bold text-[#EB7424]">Promo ({{ $promos->count() }})</a>
+      @endif
       <a @click="open = false" href="#pricing" class="block py-2 text-sm font-medium text-[#44403C] hover:text-[#EB7424]">Harga & Simulasi</a>
       <a @click="open = false" href="#panduan" class="block py-2 text-sm font-medium text-[#44403C] hover:text-[#EB7424]">Cara Kirim</a>
       <a @click="open = false" href="#resi" class="block py-2 text-sm font-medium text-[#44403C] hover:text-[#EB7424]">Cek Resi</a>
@@ -423,6 +431,86 @@
       </div>
     </section>
 
+    <!-- ACTIVE PROMOS SECTION (Tampil untuk customer tanpa login) -->
+    @if(isset($promos) && $promos->count() > 0)
+      <section id="promo" class="bg-white pb-16 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="w-8 h-[3px] bg-[#EB7424] rounded-full mb-3"></div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] tracking-tight">Promo Spesial Pengiriman</h2>
+              <p class="text-sm sm:text-base text-[#6B6661] mt-1.5">
+                Kirim paket sesuai syarat berat dan nikmati potongan otomatis yang diterapkan admin saat penimbangan.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FDEBD6] text-[#B8500E] text-xs font-bold shrink-0">
+              <i class="fas fa-tag text-[#EB7424]"></i> Otomatis saat barang memenuhi syarat
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach($promos as $promo)
+              @php
+                $simType = ((int) $promo->transportation_type === 2) ? 'laut' : 'express';
+                $simGrams = max(1000, (int) round(((float) $promo->min_weight) * 1000));
+              @endphp
+              <div class="relative rounded-3xl p-6 bg-gradient-to-br from-[#FFF9F2] via-[#FFF3E4] to-[#FDE6CC] border border-[#F5CBA3] shadow-[0_14px_34px_-18px_rgba(235,116,36,0.28)] flex flex-col justify-between overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#EB7424]/10 pointer-events-none"></div>
+
+                <div class="relative z-10 space-y-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EB7424] text-white text-xs font-extrabold tracking-wide shadow-sm">
+                      <i class="fas fa-percent text-[10px]"></i>
+                      @if($promo->discount_type === 'percent')
+                        HEMAT {{ $promo->discount_value }}%
+                      @else
+                        HEMAT Rp {{ number_format($promo->discount_value, 0, ',', '.') }}
+                      @endif
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-white/90 text-[#57524D] border border-[#EFE2D2] text-[11px] font-bold">
+                      {{ $promo->transport_label }}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 class="text-lg font-extrabold text-[#1A1A1A] leading-snug">{{ $promo->name }}</h3>
+                    @if($promo->description)
+                      <p class="text-xs sm:text-sm text-[#57524D] mt-1 leading-relaxed">{{ $promo->description }}</p>
+                    @endif
+                  </div>
+
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/85 text-xs font-bold text-[#1A1A1A] border border-[#EFE2D2]">
+                      <i class="fas fa-weight-hanging text-[#EB7424] text-[11px]"></i> {{ $promo->weight_label }}
+                    </span>
+                    @if($promo->discount_type === 'percent' && $promo->max_discount)
+                      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-white/85 text-xs font-semibold text-[#57524D] border border-[#EFE2D2]">
+                        Maks. Rp {{ number_format($promo->max_discount, 0, ',', '.') }}
+                      </span>
+                    @endif
+                  </div>
+
+                  @if($promo->end_date)
+                    <p class="text-[11px] font-semibold text-[#9A4810]">
+                      <i class="far fa-calendar-alt mr-1"></i> Berlaku hingga {{ \Carbon\Carbon::parse($promo->end_date)->translatedFormat('d F Y') }}
+                    </p>
+                  @endif
+                </div>
+
+                <div class="relative z-10 mt-5 pt-4 border-t border-[#F2D5B7] flex items-center justify-between gap-3">
+                  <span class="text-[11px] font-medium text-[#6B6661]">Otomatis saat pengiriman</span>
+                  <button type="button" onclick="simulatePromo('{{ $simType }}', {{ $simGrams }})"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A1A1A] hover:bg-[#EB7424] text-white text-xs font-bold transition-colors cursor-pointer shrink-0">
+                    Simulasikan <i class="fas fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      </section>
+    @endif
+
     <!-- PRICING & SIMULATOR SECTION (styled with clean reference "Book a Delivery" aesthetic) -->
     <section id="pricing" class="bg-[#FDF9F4] py-16 lg:py-20 border-y border-[#F1E7DA]">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
@@ -516,9 +604,25 @@
                 </div>
               </div>
 
+              <!-- Info Promo Hemat di Simulasi (muncul otomatis saat berat memenuhi syarat promo) -->
+              <div id="promoSavingsBanner" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#065F46]">
+                  <span class="w-7 h-7 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0">
+                    <i class="fas fa-tag text-[11px]"></i>
+                  </span>
+                  <span id="promoSavingsLabel">Promo aktif diterapkan!</span>
+                </div>
+                <span id="promoSavingsBadge" class="px-3 py-1 rounded-full bg-[#10B981] text-white text-xs font-extrabold">
+                  Hemat 0%
+                </span>
+              </div>
+
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <div class="flex-1 bg-[#1A1A1A] rounded-2xl px-6 py-4 flex items-center justify-between">
-                  <span class="text-xs font-medium text-[#A8A29E] uppercase tracking-wider">Estimasi Total</span>
+                <div class="flex-1 bg-[#1A1A1A] rounded-2xl px-6 py-4 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-xs font-medium text-[#A8A29E] uppercase tracking-wider block">Estimasi Total</span>
+                    <span id="originalPriceStrike" class="hidden text-xs text-[#A8A29E] line-through">Rp 0</span>
+                  </div>
                   <span id="totalPrice" class="text-2xl sm:text-3xl font-extrabold text-white">Rp 0</span>
                 </div>
                 <button type="button" onclick="calculateTotal()"
@@ -1196,12 +1300,23 @@
       });
     });
 
-    // Pricing Calculator (exact rates preserved)
+    // Pricing Calculator (exact rates preserved + live public promo savings)
+    const publicPromos = @json($promos ?? []);
+    let currentServiceType = 'express';
     let pricePerGram = 110;
     let pricePerKilogram = 110000;
 
     function chooseService(type) {
       selectType(type);
+      const pricingSection = document.getElementById('pricing');
+      if (pricingSection) {
+        pricingSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function simulatePromo(type, grams) {
+      selectType(type);
+      setWeight(grams);
       const pricingSection = document.getElementById('pricing');
       if (pricingSection) {
         pricingSection.scrollIntoView({ behavior: 'smooth' });
@@ -1217,6 +1332,7 @@
     }
 
     function selectType(type) {
+      currentServiceType = type;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('border-2', 'border-[#EB7424]', 'bg-[#FFF7EF]');
         btn.classList.add('border', 'border-[#EAE0D2]', 'bg-white');
@@ -1265,17 +1381,78 @@
       calculateTotal();
     }
 
+    function findBestPromoForCalc(weightGrams, baseTotal) {
+      if (!Array.isArray(publicPromos) || publicPromos.length === 0 || baseTotal <= 0) {
+        return null;
+      }
+      const weightKg = weightGrams / 1000;
+      const transportType = currentServiceType === 'laut' ? 2 : 1;
+      let best = null;
+
+      publicPromos.forEach(p => {
+        const transportOk = !p.transportation_type || Number(p.transportation_type) === transportType;
+        const minOk = weightKg >= Number(p.min_weight || 0);
+        const maxOk = (p.max_weight === null || p.max_weight === '' || typeof p.max_weight === 'undefined')
+          ? true
+          : weightKg <= Number(p.max_weight);
+
+        if (!transportOk || !minOk || !maxOk) return;
+
+        let amount = 0;
+        if (p.discount_type === 'percent') {
+          amount = Math.round(baseTotal * (Number(p.discount_value) / 100));
+          if (p.max_discount && Number(p.max_discount) > 0) {
+            amount = Math.min(amount, Number(p.max_discount));
+          }
+        } else {
+          amount = Number(p.discount_value);
+        }
+        amount = Math.max(0, Math.min(amount, baseTotal));
+        const percent = baseTotal > 0 ? Math.round((amount / baseTotal) * 1000) / 10 : 0;
+
+        if (!best || amount > best.amount) {
+          best = { promo: p, amount, percent };
+        }
+      });
+
+      return best;
+    }
+
     function calculateTotal() {
       const weight = parseFloat(document.getElementById('weightInput').value);
       const totalPriceEl = document.getElementById('totalPrice');
+      const strikeEl = document.getElementById('originalPriceStrike');
+      const bannerEl = document.getElementById('promoSavingsBanner');
+      const labelEl = document.getElementById('promoSavingsLabel');
+      const badgeEl = document.getElementById('promoSavingsBadge');
 
       if (isNaN(weight) || weight <= 0) {
         totalPriceEl.textContent = 'Rp 0';
+        if (strikeEl) strikeEl.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.add('hidden');
         return;
       }
 
-      const total = weight * pricePerGram;
-      totalPriceEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+      const baseTotal = Math.round(weight * pricePerGram);
+      const best = findBestPromoForCalc(weight, baseTotal);
+
+      if (best && best.amount > 0) {
+        const finalTotal = Math.max(0, baseTotal - best.amount);
+        totalPriceEl.textContent = `Rp ${finalTotal.toLocaleString('id-ID')}`;
+        if (strikeEl) {
+          strikeEl.textContent = `Rp ${baseTotal.toLocaleString('id-ID')}`;
+          strikeEl.classList.remove('hidden');
+        }
+        if (bannerEl && labelEl && badgeEl) {
+          labelEl.textContent = `${best.promo.name} (-Rp ${best.amount.toLocaleString('id-ID')})`;
+          badgeEl.textContent = `Hemat ${best.percent}%`;
+          bannerEl.classList.remove('hidden');
+        }
+      } else {
+        totalPriceEl.textContent = `Rp ${baseTotal.toLocaleString('id-ID')}`;
+        if (strikeEl) strikeEl.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.add('hidden');
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {

@@ -1048,9 +1048,23 @@
 
                             <!-- end other price -->
 
+                            @if (Auth::user()->isAdministrator() || Auth::user()->isAdmin())
+                                <div class="form-group">
+                                    <label><strong>Promo Potongan (Khusus Admin)</strong></label>
+                                    <select name="promo_id" id="select_promo" class="form-control">
+                                        <option value="">-- Tanpa Promo --</option>
+                                    </select>
+                                    <span class="form-text text-muted" id="promo_helper_text">
+                                        Promo otomatis menyesuaikan berat paket &amp; jalur pengiriman.
+                                    </span>
+                                </div>
 
-
-
+                                <div class="form-group">
+                                    <label>Potongan Promo (Rp)</label>
+                                    <input type="text" name="discount_amount" id="txt_discount_amount" class="form-control bg-light" value="0" readonly />
+                                    <input type="hidden" name="discount_percent" id="txt_discount_percent" value="0" />
+                                </div>
+                            @endif
 
                             <div class="form-group">
 
@@ -1882,6 +1896,15 @@
 
 
 
+
+                            if ($('#select_promo').length) {
+                                $('#select_promo').val(data['data']['promo_id'] || '');
+                                $('#txt_discount_amount').val(data['data']['discount_amount'] || 0);
+                                $('#txt_discount_percent').val(data['data']['discount_percent'] || 0);
+                                if (typeof refreshPromoOptions === 'function') {
+                                    refreshPromoOptions(data['data']['promo_id'] || '');
+                                }
+                            }
 
                             $('#txt_total_fee').val(data['data']['total_fee']);
 
@@ -3135,25 +3158,146 @@
 
 
 
+        var activePromosList = [];
+
+        function getEffectiveWeightKg() {
+            var selectedWeightMode = $('input:radio[name="weight"]:checked').val();
+            if (selectedWeightMode == 2) {
+                return Number($('#txt_weight_volume').val()) || 0;
+            }
+            return Number($('#txt_weight_item').val()) || 0;
+        }
+
+        function refreshPromoOptions(forceSelectedId) {
+            var $select = $('#select_promo');
+            if (!$select.length) return;
+
+            var currentVal = (typeof forceSelectedId !== 'undefined' && forceSelectedId !== null)
+                ? String(forceSelectedId)
+                : String($select.val() || '');
+            var weightKg = getEffectiveWeightKg();
+            var transportType = Number($('#select_type').val()) || 0;
+
+            $select.empty();
+            $select.append('<option value="">-- Tanpa Promo --</option>');
+
+            var validStillSelected = false;
+
+            activePromosList.forEach(function(p) {
+                var transportMatch = !p.transportation_type || !transportType || Number(p.transportation_type) === transportType;
+                var minOk = weightKg >= Number(p.min_weight || 0);
+                var maxOk = (p.max_weight === null || p.max_weight === '' || typeof p.max_weight === 'undefined')
+                    ? true
+                    : weightKg <= Number(p.max_weight);
+                var eligible = transportMatch && minOk && maxOk;
+
+                var discLabel = p.discount_type === 'percent'
+                    ? ('Hemat ' + p.discount_value + '%' + (p.max_discount ? ' maks Rp ' + Number(p.max_discount).toLocaleString('id-ID') : ''))
+                    : ('Potongan Rp ' + Number(p.discount_value).toLocaleString('id-ID'));
+
+                var weightCond = p.max_weight
+                    ? (p.min_weight + '–' + p.max_weight + ' Kg')
+                    : ('Min. ' + p.min_weight + ' Kg');
+
+                var text = p.name + ' (' + discLabel + ' | ' + weightCond + ')';
+                if (!eligible) {
+                    text += ' [Syarat berat/jalur belum terpenuhi]';
+                }
+
+                var $opt = $('<option></option>')
+                    .val(p.id)
+                    .text(text)
+                    .prop('disabled', !eligible);
+
+                if (String(p.id) === currentVal && eligible) {
+                    $opt.prop('selected', true);
+                    validStillSelected = true;
+                }
+
+                $select.append($opt);
+            });
+
+            if (currentVal && !validStillSelected) {
+                $select.val('');
+            }
+        }
+
+        function computePromoDiscount(postalFee) {
+            var $select = $('#select_promo');
+            if (!$select.length) {
+                return { amount: 0, percent: 0, promo: null };
+            }
+
+            var selectedId = $select.val();
+            if (!selectedId || postalFee <= 0) {
+                $('#txt_discount_amount').val(0);
+                $('#txt_discount_percent').val(0);
+                $('#promo_helper_text').text('Promo otomatis menyesuaikan berat paket & jalur pengiriman.').removeClass('text-success').addClass('text-muted');
+                return { amount: 0, percent: 0, promo: null };
+            }
+
+            var promo = activePromosList.find(function(p) { return String(p.id) === String(selectedId); });
+            if (!promo) {
+                return { amount: 0, percent: 0, promo: null };
+            }
+
+            var discountAmount = 0;
+            if (promo.discount_type === 'percent') {
+                discountAmount = Math.round(postalFee * (Number(promo.discount_value) / 100));
+                if (promo.max_discount && Number(promo.max_discount) > 0) {
+                    discountAmount = Math.min(discountAmount, Number(promo.max_discount));
+                }
+            } else {
+                discountAmount = Number(promo.discount_value);
+            }
+
+            discountAmount = Math.max(0, Math.min(discountAmount, postalFee));
+            var discountPercent = postalFee > 0 ? Math.round((discountAmount / postalFee) * 1000) / 10 : 0;
+
+            $('#txt_discount_amount').val(discountAmount);
+            $('#txt_discount_percent').val(discountPercent);
+            $('#promo_helper_text')
+                .text('Promo aktif: Hemat ' + discountPercent + '% (-Rp ' + discountAmount.toLocaleString('id-ID') + ')')
+                .removeClass('text-muted')
+                .addClass('text-success font-weight-bold');
+
+            return { amount: discountAmount, percent: discountPercent, promo: promo };
+        }
+
+        if ($('#select_promo').length) {
+            $.getJSON("{{ route('promo.active-api') }}", function(res) {
+                if (res && res.success) {
+                    activePromosList = res.data || [];
+                    refreshPromoOptions();
+                }
+            });
+
+            $('#select_promo').on('change', function() {
+                totalFee();
+            });
+
+            $('#select_type').on('change', function() {
+                refreshPromoOptions();
+                totalFee();
+            });
+        }
+
         function totalFee() {
 
-
-
-            var postal = Number($('#txt_postal_fee').val());
-
-
+            var postal = Number($('#txt_postal_fee').val()) || 0;
 
             var fee = 0;
 
             $('input[name^="fee"]').each(function() {
 
-                fee += Number($(this).val());
+                fee += Number($(this).val()) || 0;
 
             });
 
+            refreshPromoOptions();
+            var disc = computePromoDiscount(postal);
 
-
-            $('#txt_total_fee').val(postal + fee);
+            $('#txt_total_fee').val(Math.max(0, (postal + fee) - disc.amount));
 
         }
 
@@ -3439,6 +3583,14 @@
 
 
             $('#txt_total_fee').val('');
+
+            if ($('#select_promo').length) {
+                $('#select_promo').val('');
+                $('#txt_discount_amount').val(0);
+                $('#txt_discount_percent').val(0);
+                $('#promo_helper_text').text('Promo otomatis menyesuaikan berat paket & jalur pengiriman.').removeClass('text-success font-weight-bold').addClass('text-muted');
+                refreshPromoOptions('');
+            }
 
             $('#txt_date').val(today);
 

@@ -1269,6 +1269,29 @@
             </div>`;
         }
 
+        const discountAmount = Number(d.discount_amount || 0);
+        const discountPercent = Number(d.discount_percent || 0);
+        const promoName = d.promo?.name || 'Promo Pengiriman';
+        const originalTotal = Number(d.total_fee) + discountAmount;
+        const formattedPercent = Number.isInteger(discountPercent)
+          ? discountPercent
+          : Number(discountPercent.toFixed(1));
+
+        const promoBadgeHtml = discountAmount > 0 ? `
+          <div class="mt-2 inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-xs font-extrabold">
+            <i class="fas fa-tag text-[#10B981] text-[11px]"></i>
+            <span>Hemat ${formattedPercent}%</span>
+            <span class="font-semibold text-[#047857]">(-Rp ${discountAmount.toLocaleString('id-ID')})</span>
+          </div>` : '';
+
+        const promoRowHtml = discountAmount > 0 ? `
+          <div class="flex items-center justify-between text-sm py-2 text-[#059669]">
+            <span class="font-semibold">
+              <i class="fas fa-tag text-[11px] mr-1"></i>${promoName} (Hemat ${formattedPercent}%)
+            </span>
+            <span class="font-bold">- Rp ${discountAmount.toLocaleString('id-ID')}</span>
+          </div>` : '';
+
         const html = `
           <div class="bg-[#1A1A1A] px-6 py-5 text-white flex items-center justify-between gap-3 rounded-xl">
             <div>
@@ -1285,9 +1308,11 @@
             <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#F2E9DD]">
               <div>
                 <p class="text-xs text-[#8C837A] font-medium">Total Tagihan</p>
+                ${discountAmount > 0 ? `<p class="text-xs font-semibold text-[#9C948C] line-through mt-0.5">Rp ${originalTotal.toLocaleString('id-ID')}</p>` : ''}
                 <p class="text-2xl sm:text-3xl font-extrabold text-[#EB7424] mt-0.5">
                   Rp ${Number(d.total_fee).toLocaleString('id-ID')}
                 </p>
+                ${promoBadgeHtml}
               </div>
               <div class="text-right">
                 <p class="text-sm font-bold text-[#1A1A1A]">${d.customer?.name ?? '-'}</p>
@@ -1322,6 +1347,7 @@
                 <span class="font-semibold text-[#1A1A1A]">Rp ${Number(d.postal_fee).toLocaleString('id-ID')}</span>
               </div>
               ${otherFees}
+              ${promoRowHtml}
               <div class="flex items-center justify-between text-sm pt-3 font-extrabold text-[#1A1A1A]">
                 <span>Total Harga</span>
                 <span class="text-[#EB7424]">Rp ${Number(d.total_fee).toLocaleString('id-ID')}</span>
